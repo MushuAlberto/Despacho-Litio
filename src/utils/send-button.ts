@@ -292,7 +292,7 @@ export class SendButtonElement extends HTMLElement {
           </div>
         </div>
         <span class="button-text">
-          <slot>Compartir por Outlook</slot>
+          <slot>Compartir por Gmail</slot>
         </span>
       </button>
     `;

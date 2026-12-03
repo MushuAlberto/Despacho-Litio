@@ -3,8 +3,8 @@ import * as XLSX from 'xlsx';
 import {
   Upload, Loader2,
   Home, Truck, Image as ImageIcon,
-  Clock, BarChart3, TrendingUp, Target, Users, Scale, ClipboardCheck, FileText, Download,
-  Mail, Send, X, Lock, ArrowLeft, ChevronLeft, ChevronRight, PanelLeft, PanelLeftClose
+  Clock, BarChart3, TrendingUp, Target, Users, Scale, ClipboardCheck, Download,
+  ArrowLeft, ChevronLeft, ChevronRight, PanelLeft, PanelLeftClose
 } from 'lucide-react';
 import ChartCard from './ChartCard';
 import ProductDetailSection from './ProductDetailSection';
@@ -26,7 +26,8 @@ import { ModuloStokes } from './ModuloStokes';
 import { CloudUpload } from 'lucide-react';
 import { cleanNumeric, parseExcelTime, formatHoursToTime, formatDateToCL, downloadBackupJSON, syncBackupToFirebase, normalizeHeader, formatNumberWithDecimals, separateBischofitaByDest, isProductNovandino, isProductSQM, formatCLB } from '../utils/dataProcessor';
 import { NovandinoLogo } from './BrandLogo';
-import { OutlookSendButton } from './OutlookSendButton';
+import { GmailSendButton } from './GmailSendButton';
+import { GmailBrowserModal } from './GmailBrowserModal';
 import { ExcelUploadDropzone } from './ExcelUploadDropzone';
 import { ExportDownloadButton } from './ExportDownloadButton';
 import { FirebaseSyncButton } from './FirebaseSyncButton';
@@ -170,12 +171,7 @@ const App: React.FC = () => {
     foundHeaders?: string[];
   } | null>(null);
 
-  // Outlook email prefill state
-  const [isOutlookModalOpen, setIsOutlookModalOpen] = useState(false);
-  const [emailTo, setEmailTo] = useState('cristiantapia.espinoza@gmail.com');
-  const [emailCC, setEmailCC] = useState('operaciones@novandino.cl, despacho@novandino.cl');
-  const [emailSubject, setEmailSubject] = useState('');
-  const [emailBody, setEmailBody] = useState('');
+  const [isGmailModalOpen, setIsGmailModalOpen] = useState(false);
 
   // Enterprise UI Controls: Command Palette and Fullscreen Mode
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -929,39 +925,33 @@ const App: React.FC = () => {
     });
   }, [filteredData]);
 
-  // Dynamic email pre-fill calculations
-  useEffect(() => {
-    if (isOutlookModalOpen && selectedDate) {
-      const isNovandino = view === 'informe-novandino';
-      const typeStr = isNovandino ? 'NOVANDINO' : 'SQM NY';
-      const formattedDate = formatDateToCL(selectedDate);
-      setEmailSubject(`INFORME OPERATIVO ${typeStr} - JORNADA ${formattedDate}`);
-      
-      if (isNovandino) {
-        setEmailTo('tomislav.cvitanic@novandino.com, carlo.castellaro@novandino.com');
-        setEmailCC('Despacho.Salar@sqm.com, carlos.diaz@novandino.com, carlos.mardones.luna@novandino.com, tamara.cabrera@novandino.com, hugo.morgado@novandino.com, Servicio.Transporte.Litio@sqm.com, CoordinacionTerrestreLitio@novandino.com, jaime.ardiles@novandino.com');
-        
-        const bodyText = `Estimados, buen día.\n\n` +
-          `Junto con saludar, comparto con ustedes el resumen de la gestión operativa correspondiente a la jornada recién pasada.\n` +
-          `A continuación, se presenta la visualización del dashboard con los KPIs principales:\n\n` +
-          `[Pegar Imagen PNG del Dashboard Aquí (Ctrl+V)]\n\n` +
-          `Adjunto encontrarán el Informe Operativo detallado en PDF, donde se desglosa el detalle de desempeño, los destinos y el registro de eventos para cada línea de producto.\n\n` +
-          `Atentamente,`;
-        setEmailBody(bodyText);
-      } else {
-        setEmailTo('tomislav.cvitanic@novandino.com, Allan.Duvauchelle@sqm.com');
-        setEmailCC('Alejandro.Gomez@sqm.com, gilbert.maldonado@novandino.com, carlo.castellaro@novandino.com, sebastian.parada@novandino.com, Despacho.Salar@sqm.com, carlos.diaz@novandino.com, Servicio.Transporte.Litio@sqm.com, SupTransporteCS@sqm.com, Maria.Aguilera@sqm.com, andres.salinas.ignacio@novandino.com, jaime.ardiles@novandino.com, ControlProductosSalar@novandino.com');
-        
-        const bodyText = `Estimados, buen día.\n\n` +
-          `Junto con saludar, comparto con ustedes el resumen de la gestión operativa correspondiente a la jornada recién pasada.\n` +
-          `A continuación, se presenta la visualización del dashboard con los KPIs principales:\n\n` +
-          `[Pegar Imagen PNG del Dashboard Aquí (Ctrl+V)]\n\n` +
-          `Adjunto encontrarán el Informe Operativo detallado en PDF, donde se desglosa el detalle de desempeño, los destinos y el registro de eventos para cada línea de producto.\n\n` +
-          `Atentamente,`;
-        setEmailBody(bodyText);
-      }
-    }
-  }, [isOutlookModalOpen, selectedDate, view, operationalKPIs, currentUser]);
+  // Direct Gmail compose URL and metadata with pre-filled recipients, subject, and body
+  const gmailComposeData = useMemo(() => {
+    if (!selectedDate) return { url: '', subject: '', to: '', cc: '' };
+    const isNovandino = view === 'informe-novandino';
+    const typeStr = isNovandino ? 'NOVANDINO' : 'SQM NY';
+    const formattedDate = formatDateToCL(selectedDate);
+    const subject = `INFORME OPERATIVO ${typeStr} - JORNADA ${formattedDate}`;
+
+    const to = isNovandino
+      ? 'tomislav.cvitanic@novandino.com, carlo.castellaro@novandino.com'
+      : 'tomislav.cvitanic@novandino.com, Allan.Duvauchelle@sqm.com';
+
+    const cc = isNovandino
+      ? 'Despacho.Salar@sqm.com, carlos.diaz@novandino.com, carlos.mardones.luna@novandino.com, tamara.cabrera@novandino.com, hugo.morgado@novandino.com, Servicio.Transporte.Litio@sqm.com, CoordinacionTerrestreLitio@novandino.com, jaime.ardiles@novandino.com'
+      : 'Alejandro.Gomez@sqm.com, gilbert.maldonado@novandino.com, carlo.castellaro@novandino.com, sebastian.parada@novandino.com, Despacho.Salar@sqm.com, carlos.diaz@novandino.com, Servicio.Transporte.Litio@sqm.com, SupTransporteCS@sqm.com, Maria.Aguilera@sqm.com, andres.salinas.ignacio@novandino.com, jaime.ardiles@novandino.com, ControlProductosSalar@novandino.com';
+
+    const body =
+      `Estimados, buen día.\n\n` +
+      `Junto con saludar, comparto con ustedes el resumen de la gestión operativa correspondiente a la jornada recién pasada.\n` +
+      `A continuación, se presenta la visualización del dashboard con los KPIs principales:\n\n` +
+      `[Pegar Imagen PNG del Dashboard Aquí (Ctrl+V)]\n\n` +
+      `Adjunto encontrarán el Informe Operativo detallado en PDF, donde se desglosa el detalle de desempeño, los destinos y el registro de eventos para cada línea de producto.\n\n` +
+      `Atentamente,`;
+
+    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&cc=${encodeURIComponent(cc)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return { url, subject, to, cc };
+  }, [selectedDate, view]);
 
   const [isSyncingFirebase, setIsSyncingFirebase] = useState(false);
 
@@ -1169,9 +1159,10 @@ const App: React.FC = () => {
                     onClick={handleExportImage}
                     isLoading={exportingImage}
                   />
-                  <OutlookSendButton
-                    onClick={() => setIsOutlookModalOpen(true)}
+                  <GmailSendButton
+                    onClick={() => setIsGmailModalOpen(true)}
                     autoreset={1800}
+                    disabled={!gmailComposeData.url}
                   />
 
                   <FirebaseSyncButton
@@ -1434,134 +1425,14 @@ const App: React.FC = () => {
         />
       )}
 
-      {/* Interactive Outlook Composer Assistant Modal */}
-      {isOutlookModalOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-          <div className="bg-white w-full max-w-2xl rounded-[2rem] shadow-2xl border border-slate-200 overflow-hidden flex flex-col text-left">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-[#461D77] to-[#7177EC] px-6 py-5 flex justify-between items-center shrink-0 text-white">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center">
-                  <Mail size={18} />
-                </div>
-                <div>
-                  <h3 className="text-base font-black tracking-tight leading-none uppercase">Compartir por Outlook</h3>
-                  <p className="text-[11px] text-purple-100 mt-1">Asistente de correo corporativo</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsOutlookModalOpen(false)}
-                className="p-2 text-white/80 hover:text-white transition-colors bg-white/10 hover:bg-white/20 rounded-xl cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            {/* Form Content */}
-            <div className="p-6 space-y-4 overflow-y-auto max-h-[70vh]">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Destinatarios (Para)</label>
-                    <Lock size={10} className="text-slate-400" />
-                  </div>
-                  <input
-                    type="text"
-                    value={emailTo}
-                    readOnly
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-600 cursor-not-allowed select-all outline-none"
-                    placeholder="ejemplo@novandino.cl"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Copia (CC)</label>
-                    <Lock size={10} className="text-slate-400" />
-                  </div>
-                  <input
-                    type="text"
-                    value={emailCC}
-                    readOnly
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-600 cursor-not-allowed select-all outline-none"
-                    placeholder="ejemplo@novandino.cl"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5">
-                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Asunto del Correo</label>
-                  <Lock size={10} className="text-slate-400" />
-                </div>
-                <input
-                  type="text"
-                  value={emailSubject}
-                  readOnly
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 cursor-not-allowed select-all outline-none"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-1.5">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Vista Previa del Cuerpo</label>
-                    <Lock size={10} className="text-slate-400" />
-                  </div>
-                  <span className="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase">KPIs Generados</span>
-                </div>
-                <textarea
-                  rows={8}
-                  value={emailBody}
-                  readOnly
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs font-mono text-slate-700 cursor-not-allowed select-all outline-none leading-relaxed resize-none"
-                />
-              </div>
-
-              <div className="bg-purple-50/70 border border-purple-200/80 p-4 rounded-2xl flex items-start gap-3">
-                <div className="text-[#461D77] shrink-0 mt-0.5"><FileText size={16} /></div>
-                <div className="text-[11px] text-slate-600 space-y-0.5">
-                  <p className="font-bold uppercase tracking-wider text-[#461D77]">Instrucciones de envío:</p>
-                  <p>1. Descargue el informe en PDF y PNG en el panel lateral.</p>
-                  <p>2. Haga clic en Abrir Outlook para iniciar la redacción con los destinatarios configurados.</p>
-                  <p>3. Pegue la imagen PNG en el cuerpo (Ctrl + V) y adjunte el archivo PDF.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Footer Actions */}
-            <div className="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row sm:justify-end gap-2.5 shrink-0">
-              <button
-                onClick={() => setIsOutlookModalOpen(false)}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 text-xs font-bold uppercase tracking-wider transition-colors duration-150 cursor-pointer"
-              >
-                Cancelar
-              </button>
-
-              <button
-                onClick={() => {
-                  const mailtoUrl = `mailto:${encodeURIComponent(emailTo)}?cc=${encodeURIComponent(emailCC)}&subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-                  window.open(mailtoUrl, '_self');
-                  setIsOutlookModalOpen(false);
-                }}
-                className="px-4 py-2.5 rounded-xl bg-[#461D77] hover:bg-[#36155E] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer shadow-sm"
-              >
-                <Send size={13} /> Abrir Outlook Escritorio
-              </button>
-
-              <button
-                onClick={() => {
-                  const owaUrl = `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(emailTo)}&cc=${encodeURIComponent(emailCC)}&subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-                  window.open(owaUrl, '_blank');
-                  setIsOutlookModalOpen(false);
-                }}
-                className="px-4 py-2.5 rounded-xl bg-[#7177EC] hover:bg-[#5E64D9] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer shadow-sm"
-              >
-                <Mail size={13} /> Abrir Outlook Web (365)
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <GmailBrowserModal
+        isOpen={isGmailModalOpen}
+        onClose={() => setIsGmailModalOpen(false)}
+        gmailUrl={gmailComposeData.url}
+        subject={gmailComposeData.subject}
+        to={gmailComposeData.to}
+        cc={gmailComposeData.cc}
+      />
     </div>
   );
 };

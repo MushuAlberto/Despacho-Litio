@@ -144,7 +144,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       id: 'galeria',
       title: 'Galería de Informes',
-      subtitle: 'Respaldos visuales en imagen PNG para compartir por Teams/Outlook',
+      subtitle: 'Respaldos visuales en imagen PNG para compartir por Teams/Gmail',
       category: 'Informes y Análisis',
       icon: ImageIcon,
       view: 'galeria',
