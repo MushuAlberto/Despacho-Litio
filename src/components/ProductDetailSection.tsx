@@ -168,11 +168,6 @@ export const ProductDetailSection: React.FC<ProductDetailSectionProps> = ({
 
   const initialJustificationRef = useRef(justification);
 
-  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
-  const [assistantStep, setAssistantStep] = useState<1 | 2>(1);
-  const [causeText, setCauseText] = useState("");
-  const [actionText, setActionText] = useState("");
-  const [skipAssistantOnce, setSkipAssistantOnce] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const [isRefining, setIsRefining] = useState(false);
@@ -423,46 +418,6 @@ export const ProductDetailSection: React.FC<ProductDetailSectionProps> = ({
     }
   };
 
-  const handleTextareaClick = () => {
-    const currentText = justification.trim();
-    let initialCause = "";
-    let initialAction = "";
-    
-    if (currentText) {
-      const causeRegex = /Causa:\s*([\s\S]*?)(?=\.?\s*Acción requerida:|$)/i;
-      const actionRegex = /Acción requerida:\s*([\s\S]*?)(?=\.?\s*$)/i;
-      
-      const causeMatch = currentText.match(causeRegex);
-      const actionMatch = currentText.match(actionRegex);
-      
-      if (causeMatch) {
-        initialCause = causeMatch[1].trim();
-      }
-      if (actionMatch) {
-        initialAction = actionMatch[1].trim();
-      }
-      
-      if (!causeMatch && !actionMatch) {
-        initialCause = currentText;
-      }
-    }
-    
-    setCauseText(initialCause);
-    setActionText(initialAction);
-    setAssistantStep(1);
-    setIsAssistantOpen(true);
-  };
-
-  const closeAssistantAndFocus = () => {
-    setIsAssistantOpen(false);
-    setSkipAssistantOnce(true);
-    setTimeout(() => {
-      if (textareaRef.current) {
-        textareaRef.current.focus();
-      }
-    }, 50);
-  };
-
   const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setJustification(e.target.value);
   };
@@ -623,22 +578,9 @@ export const ProductDetailSection: React.FC<ProductDetailSectionProps> = ({
               ref={textareaRef}
               value={justification}
               onChange={handleTextChange}
-              onClick={() => {
-                if (!skipAssistantOnce) {
-                  handleTextareaClick();
-                }
-              }}
-              onFocus={() => {
-                if (!skipAssistantOnce) {
-                  handleTextareaClick();
-                }
-              }}
-              onBlur={() => {
-                handleBlur();
-                setSkipAssistantOnce(false);
-              }}
+              onBlur={handleBlur}
               style={{ overflow: 'hidden' }}
-              className="w-full min-h-[110px] p-4 text-xs font-medium text-slate-800 bg-white rounded-xl border border-slate-200 resize-none focus:outline-none focus:border-[#461D77] transition-colors duration-150 leading-relaxed cursor-pointer"
+              className="w-full min-h-[110px] p-4 text-xs font-medium text-slate-800 bg-white rounded-xl border border-slate-200 resize-none focus:outline-none focus:border-[#461D77] transition-colors duration-150 leading-relaxed"
               placeholder={
                 hasAnyDeviation
                   ? 'Escribe aquí la justificación técnica de la desviación detectada...'
@@ -691,120 +633,6 @@ export const ProductDetailSection: React.FC<ProductDetailSectionProps> = ({
 
       {/* Mini-gráfico de tendencia - Siempre visible si hay datos históricos */}
       <ProductTrendChart product={product} date={date} allData={allData} />
-
-      {/* Asistente guiado de Justificación */}
-      {isAssistantOpen && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm no-print">
-          <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-            <div className="bg-gradient-to-r from-[#461D77] to-[#7177EC] px-6 py-4 flex justify-between items-center text-white">
-              <div>
-                <h3 className="text-sm font-black uppercase tracking-wider flex items-center gap-2">
-                  <ClipboardEdit className="w-4 h-4" />
-                  Asistente de Justificación
-                </h3>
-                <p className="text-[11px] text-purple-100 uppercase mt-0.5">{product}</p>
-              </div>
-              <button
-                onClick={closeAssistantAndFocus}
-                className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-                title="Cerrar asistente"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            <div className="bg-white px-6 py-3 border-b border-slate-100 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase text-slate-500 tracking-wider">
-                Paso {assistantStep} de 2 · {assistantStep === 1 ? 'Causa' : 'Acción Correctiva'}
-              </span>
-              <div className="flex gap-1.5">
-                <div className={`w-8 h-1.5 rounded-full transition-colors ${assistantStep >= 1 ? 'bg-[#461D77]' : 'bg-slate-200'}`} />
-                <div className={`w-8 h-1.5 rounded-full transition-colors ${assistantStep >= 2 ? 'bg-[#461D77]' : 'bg-slate-200'}`} />
-              </div>
-            </div>
-
-            <div className="p-6 space-y-4 flex-1">
-              {assistantStep === 1 ? (
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">
-                    Causa
-                  </label>
-                  <textarea
-                    className="w-full h-[120px] p-3.5 text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#461D77] focus:bg-white transition-colors leading-relaxed placeholder:text-slate-400"
-                    placeholder="Ej: Falla mecánica en tolva de SQM, lo que generó detención en la faena..."
-                    value={causeText}
-                    onChange={(e) => setCauseText(e.target.value)}
-                    autoFocus
-                  />
-                  <p className="text-[11px] text-slate-400 leading-normal">
-                    Explica brevemente qué originó la diferencia de tonelaje o tiempo en la jornada.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">
-                    Acción requerida
-                  </label>
-                  <textarea
-                    className="w-full h-[120px] p-3.5 text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#461D77] focus:bg-white transition-colors leading-relaxed placeholder:text-slate-400"
-                    placeholder="Ej: Se coordinó equipo de respaldo y se ajustaron los tiempos de tránsito del turno entrante..."
-                    value={actionText}
-                    onChange={(e) => setActionText(e.target.value)}
-                    autoFocus
-                  />
-                  <p className="text-[11px] text-slate-400 leading-normal">
-                    Define qué acción se tomó o se requiere implementar para mitigar el desvío.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between">
-              <button
-                onClick={closeAssistantAndFocus}
-                className="text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
-              >
-                Editar directamente
-              </button>
-
-              <div className="flex gap-2">
-                {assistantStep === 2 && (
-                  <button
-                    onClick={() => setAssistantStep(1)}
-                    className="px-4 py-2 border border-slate-200 bg-white text-slate-600 hover:text-slate-900 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    Atrás
-                  </button>
-                )}
-
-                {assistantStep === 1 ? (
-                  <button
-                    onClick={() => setAssistantStep(2)}
-                    disabled={!causeText.trim()}
-                    className="px-4 py-2 bg-[#461D77] hover:bg-[#36155E] disabled:bg-slate-200 disabled:text-slate-400 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    Continuar
-                  </button>
-                ) : (
-                  <button
-                    onClick={async () => {
-                      const combined = `Causa: ${causeText.trim()}. Acción requerida: ${actionText.trim()}.`;
-                      await saveAndRefineJustification(combined);
-                      setIsAssistantOpen(false);
-                    }}
-                    disabled={!actionText.trim()}
-                    className="px-4 py-2 bg-[#461D77] hover:bg-[#36155E] disabled:bg-slate-200 disabled:text-slate-400 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    Finalizar
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       <div className="flex justify-end items-center no-print no-pdf pt-2">
         <div className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Persistencia Local · {date} · {product}</div>
