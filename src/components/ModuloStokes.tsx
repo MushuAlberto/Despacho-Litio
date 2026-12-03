@@ -4,15 +4,9 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
-  Database,
   Download,
   ExternalLink,
-  FileSpreadsheet,
-  Info,
   Search,
-  ShieldAlert,
-  ShieldCheck,
-  Terminal,
   UploadCloud,
   WifiOff,
 } from 'lucide-react';
@@ -51,7 +45,6 @@ export const ModuloStokes: React.FC<ModuloStokesProps> = ({ currentUser, onBack 
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FAF8F5] via-[#ECEAF0] to-[#E5E5ED] p-6">
         <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 max-w-md text-center space-y-4">
-          <ShieldCheck className="w-10 h-10 text-[#461D77] mx-auto" />
           <h2 className="text-lg font-black text-slate-900">Sesión requerida</h2>
           <p className="text-sm text-slate-500">Debes iniciar sesión en Despacho-Litio para utilizar Reporte Stokes.</p>
           <button onClick={onBack} className="w-full py-3 bg-gradient-to-r from-[#461D77] to-[#7177EC] hover:opacity-95 text-white rounded-xl font-bold text-xs uppercase tracking-wider cursor-pointer transition-all duration-150">
@@ -336,8 +329,8 @@ export const ModuloStokes: React.FC<ModuloStokesProps> = ({ currentUser, onBack 
                 <WifiOff size={14} /> Offline
               </span>
             )}
-            <span className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-              <ShieldCheck size={14} /> Validación Zod + IndexedDB
+            <span className="inline-flex items-center text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+              Validación Zod + IndexedDB
             </span>
           </div>
         </header>
@@ -408,11 +401,8 @@ export const ModuloStokes: React.FC<ModuloStokesProps> = ({ currentUser, onBack 
               </div>
             )}
 
-            <div className="border-t border-slate-100 pt-4 text-[11px] text-slate-500 flex items-start gap-2">
-              <Info size={14} className="text-[#461D77] shrink-0 mt-0.5" />
-              <span>
-                Las filas con errores de esquema se aíslan en Cuarentena sin detener la ingesta.
-              </span>
+            <div className="border-t border-slate-100 pt-4 text-[11px] text-slate-500">
+              Las filas con errores de esquema se aíslan en Cuarentena sin detener la ingesta.
             </div>
           </section>
 
@@ -454,8 +444,8 @@ export const ModuloStokes: React.FC<ModuloStokesProps> = ({ currentUser, onBack 
               <div className="p-5 border-b border-slate-100 flex flex-col gap-3">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
-                    <div className="font-bold text-slate-900 flex items-center gap-2 text-sm">
-                      <Database size={15} className="text-[#461D77]" /> Datos Operacionales Stokes
+                    <div className="font-bold text-slate-900 text-sm">
+                      Datos Operacionales Stokes
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5 tabular-nums">
                       {ultimaActualizacion
@@ -501,26 +491,24 @@ export const ModuloStokes: React.FC<ModuloStokesProps> = ({ currentUser, onBack 
                     <button
                       type="button"
                       onClick={() => setActiveTab('quarantine')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                         activeTab === 'quarantine'
                           ? 'bg-white text-amber-700 shadow-sm'
                           : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
-                      <ShieldAlert size={13} />
-                      <span>Cuarentena (<span className="font-mono tabular-nums">{quarantine.length}</span>)</span>
+                      Cuarentena (<span className="font-mono tabular-nums">{quarantine.length}</span>)
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveTab('logs')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                         activeTab === 'logs'
                           ? 'bg-white text-slate-900 shadow-sm'
                           : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
-                      <Terminal size={13} />
-                      <span>Bitácora (<span className="font-mono tabular-nums">{logs.length}</span>)</span>
+                      Bitácora (<span className="font-mono tabular-nums">{logs.length}</span>)
                     </button>
                   </div>
 
@@ -549,7 +537,6 @@ export const ModuloStokes: React.FC<ModuloStokesProps> = ({ currentUser, onBack 
                 <>
                   {!datos.length ? (
                     <div className="py-16 text-center text-slate-500">
-                      <FileSpreadsheet size={34} className="mx-auto mb-3 text-slate-300" />
                       <div className="font-bold text-sm text-slate-900">Aún no hay datos Stokes cargados</div>
                       <p className="text-xs mt-1">
                         Exporte el reporte desde ReportServer y seleccione el Excel para validarlo.

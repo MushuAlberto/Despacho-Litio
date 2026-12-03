@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { db, logActivity, SystemUser, handleFirestoreError, OperationType, waitForFirestoreReady, isQuotaExceededError, isConnectionUnavailableError } from '../services/firebase';
 import { collection, getDocs, doc, deleteDoc } from 'firebase/firestore';
-import { Calendar, Search, ArrowLeft, RefreshCw, ClipboardList, Clock, Loader2, Trash2, ShieldAlert, Lock, X, Download } from 'lucide-react';
+import { Search, ArrowLeft, RefreshCw, Loader2, Trash2, ShieldAlert, Lock, X, Download } from 'lucide-react';
 
 interface ActivityLog {
   id?: string;
@@ -386,9 +386,9 @@ export const ActivityLogsView: React.FC<ActivityLogsViewProps> = ({ currentUser,
           {/* Date range filter subpart */}
           <div className="pt-3.5 border-t border-slate-100 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-slate-500 tracking-wider">
-                <Calendar size={13} className="text-[#461D77]" /> Período:
-              </div>
+              <span className="text-[11px] font-bold uppercase text-slate-500 tracking-wider">
+                Período:
+              </span>
 
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-mono text-slate-400 uppercase">Desde</span>
@@ -439,7 +439,6 @@ export const ActivityLogsView: React.FC<ActivityLogsViewProps> = ({ currentUser,
             </div>
           ) : filteredLogs.length === 0 ? (
             <div className="text-center py-16 px-6">
-              <ClipboardList className="mx-auto text-slate-400 mb-3" size={32} />
               <h3 className="font-bold text-slate-900 text-sm">Sin registros</h3>
               <p className="text-slate-500 text-xs mt-1">No hay operaciones registradas con los filtros actuales.</p>
             </div>
@@ -462,10 +461,7 @@ export const ActivityLogsView: React.FC<ActivityLogsViewProps> = ({ currentUser,
                   {filteredLogs.map((log, index) => (
                     <tr key={log.id || index} className="hover:bg-slate-50/80 transition-colors duration-150 group">
                       <td className="py-3.5 px-4 font-mono tabular-nums text-xs text-slate-500 whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <Clock size={12} className="text-slate-400" />
-                          {formatDate(log.timestamp)}
-                        </div>
+                        {formatDate(log.timestamp)}
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex flex-col">

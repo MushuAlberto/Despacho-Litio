@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BarChart3, HelpCircle, ShieldCheck, Scale, Compass, Award, Calendar } from "lucide-react";
 import { MonthSummary } from "../types";
 
 interface OtrosDatosTableProps {
@@ -37,18 +36,13 @@ export function OtrosDatosTable({ summary }: OtrosDatosTableProps) {
       {/* Month & Year Column */}
       <div className="bg-gradient-to-br from-[#461D77] to-[#311042] p-5 lg:w-44 flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-3 border-b lg:border-b-0 lg:border-r border-[#311042] shrink-0">
         <div className="flex items-center gap-3 lg:flex-col lg:text-center w-full justify-between lg:justify-center">
-          <div className="flex items-center gap-2.5 lg:flex-col">
-            <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center border border-white/20 shrink-0">
-              <Calendar className="w-4 h-4 text-white" />
-            </div>
-            <div className="text-left lg:text-center">
-              <span className="text-[11px] font-medium text-purple-200 block">
-                Período
-              </span>
-              <span className="text-base lg:text-lg font-black text-white capitalize leading-tight block tracking-tight">
-                {displayMes}
-              </span>
-            </div>
+          <div className="text-left lg:text-center">
+            <span className="text-[11px] font-medium text-purple-200 block">
+              Período
+            </span>
+            <span className="text-base lg:text-lg font-black text-white capitalize leading-tight block tracking-tight">
+              {displayMes}
+            </span>
           </div>
 
           {displayAnio && (
@@ -63,9 +57,8 @@ export function OtrosDatosTable({ summary }: OtrosDatosTableProps) {
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100">
         {/* KPI Segment 1: Accumulated Volumes */}
         <div className="p-5 space-y-3">
-          <h3 className="text-xs font-black text-slate-800 flex items-center gap-1.5 pb-2 border-b border-slate-100">
-            <Scale className="w-3.5 h-3.5 text-[#461D77]" />
-            <span>Volúmenes Acumulados</span>
+          <h3 className="text-xs font-black text-slate-800 pb-2 border-b border-slate-100">
+            Volúmenes Acumulados
           </h3>
 
           <div className="divide-y divide-slate-100">
@@ -93,9 +86,8 @@ export function OtrosDatosTable({ summary }: OtrosDatosTableProps) {
 
         {/* KPI Segment 2: Logistics & Fleets */}
         <div className="p-5 space-y-3">
-          <h3 className="text-xs font-black text-slate-800 flex items-center gap-1.5 pb-2 border-b border-slate-100">
-            <Compass className="w-3.5 h-3.5 text-[#461D77]" />
-            <span>Rendimiento del Transporte</span>
+          <h3 className="text-xs font-black text-slate-800 pb-2 border-b border-slate-100">
+            Rendimiento del Transporte
           </h3>
 
           <div className="divide-y divide-slate-100">
@@ -130,9 +122,8 @@ export function OtrosDatosTable({ summary }: OtrosDatosTableProps) {
 
         {/* KPI Segment 3: Productivity metrics */}
         <div className="p-5 space-y-3 md:col-span-2 lg:col-span-1">
-          <h3 className="text-xs font-black text-slate-800 flex items-center gap-1.5 pb-2 border-b border-slate-100">
-            <Award className="w-3.5 h-3.5 text-[#461D77]" />
-            <span>Productividad Mensual</span>
+          <h3 className="text-xs font-black text-slate-800 pb-2 border-b border-slate-100">
+            Productividad Mensual
           </h3>
 
           <div className="space-y-3 pt-1">

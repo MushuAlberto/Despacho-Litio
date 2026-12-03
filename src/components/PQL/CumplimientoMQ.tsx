@@ -1,9 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import * as XLSX from 'xlsx';
 import { 
-  ArrowLeft, Upload, X, ChevronLeft, ChevronRight, TrendingUp, TrendingDown, AlertCircle, 
-  Calendar, CheckCircle, Activity, ClipboardCheck, Target, Gauge,
-  Download, Loader2, FileText
+  ArrowLeft, Upload, X, ChevronLeft, ChevronRight, AlertCircle, 
+  Download, Loader2
 } from 'lucide-react';
 import { 
   BarChart, Bar, Cell, LineChart, Line, AreaChart, Area, XAxis, YAxis, 
@@ -432,10 +431,7 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
           </div>
 
           <div className="pb-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#461D77]">
-              <ClipboardCheck size={16} />
-              <span className="font-black text-[11px] tracking-wider uppercase">Cumplimiento PQL</span>
-            </div>
+            <span className="block font-black text-[11px] tracking-wider uppercase text-[#461D77]">Cumplimiento PQL</span>
             <p className="text-xs text-slate-600 leading-relaxed">
               Monitoreo de cumplimiento de metas de despacho M&Q, toneladas y rendimiento mensual de flota.
             </p>
@@ -528,8 +524,7 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
               Cumplimiento M&Q &middot; Operación SLIT
             </h1>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full">
-            <Calendar size={14} className="text-[#461D77]" />
+          <div className="text-xs text-slate-600 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full">
             <span className="font-mono tabular-nums text-xs font-bold text-slate-800">
               {new Date().toLocaleDateString('es-CL')}
             </span>
@@ -551,9 +546,6 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
                   : 'border-slate-300 bg-white/90 backdrop-blur-md hover:border-[#7177EC]'
               }`}
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#461D77]/10 border border-[#461D77]/20 flex items-center justify-center mx-auto mb-4">
-                <Upload size={24} className="text-[#461D77]" />
-              </div>
               <h2 className="text-lg font-black text-slate-900 tracking-tight uppercase mb-1.5">
                 Carga tu Archivo M&Q Mensual
               </h2>
@@ -635,8 +627,7 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
                 {/* CUMPLIMIENTO DEL MES */}
                 <div className="p-5 flex flex-col justify-between bg-gradient-to-br from-[#461D77] to-[#311042] text-white rounded-3xl border border-white/15 shadow-xl shadow-[#461D77]/20">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-violet-200 uppercase tracking-wider">
-                      <Target className="w-3.5 h-3.5 text-[#4FD1C5]" />
+                    <span className="text-[11px] font-bold text-violet-200 uppercase tracking-wider">
                       Cumplimiento Mes
                     </span>
                     <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
@@ -659,12 +650,7 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
                 {/* DÉFICIT ACUMULADO */}
                 <div className="p-5 flex flex-col justify-between bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                      {kpis.deficitVueltas >= 0 ? (
-                        <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-                      ) : (
-                        <TrendingDown className="w-3.5 h-3.5 text-amber-600" />
-                      )}
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                       Déficit Acumulado
                     </span>
                     <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
@@ -692,8 +678,7 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
                 {/* PRODUCTIVIDAD PROMEDIO */}
                 <div className="p-5 flex flex-col justify-between bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                      <Gauge className="w-3.5 h-3.5 text-[#461D77]" />
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                       Productividad
                     </span>
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -713,8 +698,7 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
                 {/* TENDENCIA ÚLTIMOS 3 DÍAS */}
                 <div className="p-5 flex flex-col justify-between bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                      <Activity className="w-3.5 h-3.5 text-[#461D77]" />
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                       Tendencia 3 Días
                     </span>
                     <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
@@ -935,13 +919,10 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
                 {/* CUADRO DE NOTAS / OBSERVACIONES OPERATIVAS */}
                 <div data-ignore-capture="true" className="mt-5 pt-5 border-t border-slate-200">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2">
-                      <FileText size={15} className="text-[#461D77]" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Notas y Observaciones de la Jornada</span>
-                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Notas y Observaciones de la Jornada</span>
                     {noteText.trim().length > 0 ? (
-                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                        <CheckCircle size={12} /> Incluido en exportación PNG
+                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                        Incluido en exportación PNG
                       </span>
                     ) : (
                       <span className="text-[11px] text-slate-400">
@@ -974,8 +955,8 @@ export const CumplimientoMQ: React.FC<CumplimientoMQProps> = ({ onBack }) => {
                 {/* TARJETA FORMATEADA DE NOTAS */}
                 {noteText.trim().length > 0 && (
                   <div className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#461D77] mb-1.5 flex items-center gap-1.5">
-                      <FileText size={13} className="text-[#461D77]" /> Notas y Observaciones Operativas
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#461D77] mb-1.5">
+                      Notas y Observaciones Operativas
                     </p>
                     <p className="text-xs text-slate-800 leading-relaxed whitespace-pre-wrap">
                       {noteText.trim()}

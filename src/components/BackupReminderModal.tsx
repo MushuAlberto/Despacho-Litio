@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { X, ShieldCheck, AlertCircle } from 'lucide-react';
+import { X, AlertCircle } from 'lucide-react';
 import { syncBackupToFirebase } from '../utils/dataProcessor';
 import { FirebaseSyncButton } from './FirebaseSyncButton';
 
@@ -37,10 +37,7 @@ const BackupReminderModal: React.FC<BackupReminderModalProps> = ({ isOpen, onClo
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
       <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-[#461D77] to-[#7177EC] text-white">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck size={18} />
-            <h2 className="text-sm font-black uppercase tracking-wider">Respaldo en Nube</h2>
-          </div>
+          <h2 className="text-sm font-black uppercase tracking-wider">Respaldo en Nube</h2>
           <button
             onClick={onClose}
             className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors duration-150 ease-out cursor-pointer"

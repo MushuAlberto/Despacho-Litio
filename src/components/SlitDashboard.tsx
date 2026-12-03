@@ -4,9 +4,8 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   LineChart, Line, AreaChart, Area, LabelList
 } from 'recharts';
-import { 
-  Home, TrendingUp, Truck, Target, Scale, Eye, Award, BarChart3, Calendar, ShieldCheck, ArrowLeft, Filter,
-  Clock, ClipboardCheck, Upload, CheckCircle2, AlertCircle, FileSpreadsheet, Loader2, Package, MapPin
+import {
+  ArrowLeft, Upload, CheckCircle2, AlertCircle, Loader2
 } from 'lucide-react';
 import { normalizeCompanyName, normalizeHeader, cleanNumeric, parseExcelTime, formatNumberWithDecimals } from '../utils/dataProcessor';
 
@@ -959,8 +958,8 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
             </button>
             <div className="h-7 w-px bg-slate-200" />
             <div className="space-y-0.5">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-[#461D77] uppercase">
-                <ShieldCheck size={12} /> Administración Exclusiva
+              <span className="block text-[10px] font-bold tracking-wider text-[#461D77] uppercase">
+                Administración Exclusiva
               </span>
               <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-none">
                 Analítica de Producto: SLIT
@@ -992,8 +991,7 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
           <section className="w-full bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 p-6 space-y-5">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div className="space-y-0.5">
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <FileSpreadsheet className="text-[#461D77]" size={18} />
+                <h2 className="text-base font-bold text-slate-900">
                   Centro de Carga y Sincronización Doble (SLIT)
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -1029,14 +1027,9 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-2.5 bg-white border border-slate-200 text-[#461D77] rounded-xl shadow-sm">
-                        <FileSpreadsheet size={16} />
-                      </div>
-                      <div>
-                        <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">1. Informe Operativo</h3>
-                        <p className="text-[11px] text-slate-500">Base de Datos General</p>
-                      </div>
+                    <div>
+                      <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">1. Informe Operativo</h3>
+                      <p className="text-[11px] text-slate-500">Base de Datos General</p>
                     </div>
                     {operationalRawData.length > 0 ? (
                       <span className="text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5 flex items-center gap-1 tabular-nums">
@@ -1118,14 +1111,9 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-2.5 bg-white border border-slate-200 text-slate-600 rounded-xl shadow-sm">
-                        <Truck size={16} />
-                      </div>
-                      <div>
-                        <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">2. Llegada de Equipos</h3>
-                        <p className="text-[11px] text-slate-500">Bitácora de Tránsito / Retornos</p>
-                      </div>
+                    <div>
+                      <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">2. Llegada de Equipos</h3>
+                      <p className="text-[11px] text-slate-500">Bitácora de Tránsito / Retornos</p>
                     </div>
                     {arrivalRawData.length > 0 ? (
                       <span className="text-[11px] font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5 flex items-center gap-1 tabular-nums">
@@ -1193,14 +1181,9 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
 
         {/* Filters control bar */}
         <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 px-6 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-[#461D77]/10 border border-[#461D77]/20 text-[#461D77] rounded-xl shrink-0">
-              <Filter size={16} />
-            </div>
-            <div>
-              <h2 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Rango de Consulta Operativa</h2>
-              <p className="text-xs text-slate-500">Alcance temporal para indicadores SLIT</p>
-            </div>
+          <div>
+            <h2 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Rango de Consulta Operativa</h2>
+            <p className="text-xs text-slate-500">Alcance temporal para indicadores SLIT</p>
           </div>
 
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
@@ -1324,8 +1307,8 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <Package size={14} className="text-[#461D77]" /> Carga Real
+                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  Carga Real
                 </span>
                 <span className={`text-[11px] font-mono tabular-nums font-bold ${stats.tonDiff >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                   {stats.tonDiff >= 0 ? '+' : ''}{formatNumberWithDecimals(stats.tonDiff, 2)} t
@@ -1338,8 +1321,8 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <Truck size={14} className="text-[#461D77]" /> Flota Real
+                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  Flota Real
                 </span>
                 <span className={`text-[11px] font-mono tabular-nums font-bold ${stats.eqDiff >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                   {stats.eqDiff >= 0 ? '+' : ''}{stats.eqDiff} EQ
@@ -1352,8 +1335,8 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
 
             <div className="p-5 rounded-2xl bg-gradient-to-br from-[#461D77] to-[#311042] text-white border border-white/15 shadow-lg shadow-[#461D77]/20 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-violet-200 uppercase tracking-wider flex items-center gap-1.5">
-                  <Target size={14} className="text-[#4FD1C5]" /> Cumplimiento
+                <span className="text-[11px] font-semibold text-violet-200 uppercase tracking-wider">
+                  Cumplimiento
                 </span>
                 <span className={`text-[11px] font-mono tabular-nums font-bold ${
                   stats.compliance >= 100 ? 'text-emerald-300' : stats.compliance >= 90 ? 'text-amber-300' : 'text-red-300'
@@ -1367,8 +1350,8 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
             </div>
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                <MapPin size={14} className="text-[#461D77]" /> Destino Crítico
+              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                Destino Crítico
               </span>
               <p className="text-lg font-extrabold text-slate-900 uppercase truncate tracking-tight" title={stats.mainDest}>
                 {stats.mainDest}
@@ -1449,39 +1432,34 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
           </div>
 
           {!crossStats.hasArrivalsData ? (
-            <div className="p-8 bg-slate-50 border border-slate-200 rounded-2xl text-center max-w-2xl mx-auto space-y-3">
-              <div className="w-12 h-12 bg-white border border-slate-200 text-amber-600 rounded-2xl shadow-sm flex items-center justify-center mx-auto">
-                <Truck size={22} />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-sm font-bold text-slate-900">Archivo de Llegada de Equipos no detectado</h3>
-                <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                  Cargue la planilla de tránsito en el panel superior o en el módulo <strong className="text-[#461D77]">Llegada de Equipos</strong> para habilitar rotación y cargabilidad real.
-                </p>
-              </div>
+            <div className="p-8 bg-slate-50 border border-slate-200 rounded-2xl text-center max-w-2xl mx-auto space-y-1.5">
+              <h3 className="text-sm font-bold text-slate-900">Archivo de Llegada de Equipos no detectado</h3>
+              <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                Cargue la planilla de tránsito en el panel superior o en el módulo <strong className="text-[#461D77]">Llegada de Equipos</strong> para habilitar rotación y cargabilidad real.
+              </p>
             </div>
           ) : (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                    <Truck size={14} className="text-[#461D77]" /> Arribos Físicos
+                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    Arribos Físicos
                   </span>
                   <h3 className="text-2xl font-extrabold font-mono tabular-nums text-slate-900">{crossStats.totalArrivals}</h3>
                   <p className="text-[11px] text-slate-500">Registrados en bitácora de tránsito</p>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                    <TrendingUp size={14} className="text-[#461D77]" /> Rotación Promedio
+                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    Rotación Promedio
                   </span>
                   <h3 className="text-2xl font-extrabold font-mono tabular-nums text-[#461D77]">{crossStats.globalTripsPerTruck} <span className="text-xs font-sans font-medium text-slate-500">viajes/eq</span></h3>
                   <p className="text-[11px] text-slate-500">Viajes por camión activo</p>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                    <Scale size={14} className="text-[#461D77]" /> Cargabilidad Real
+                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    Cargabilidad Real
                   </span>
                   <h3 className="text-2xl font-extrabold font-mono tabular-nums text-slate-900">{crossStats.globalTonsPerTrip} <span className="text-xs font-sans font-medium text-slate-500">Ton/viaje</span></h3>
                   <p className="text-[11px] text-slate-500">Peso promedio por tránsito</p>
@@ -1548,8 +1526,7 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
 
         {/* No data warning or Main Charts */}
         {slitData.length === 0 ? (
-          <div className="bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 text-slate-900 p-8 text-center space-y-2.5">
-            <Eye size={28} className="mx-auto text-amber-600" />
+          <div className="bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 text-slate-900 p-8 text-center space-y-2">
             <h3 className="text-sm font-bold uppercase tracking-wider">Sin registros de producto "SLIT"</h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
               Cargue una planilla operativa que contenga registros SLIT para habilitar los gráficos y la tabla diaria.
@@ -1670,8 +1647,8 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
             {/* CONTROL DE INDICADORES CRÍTICOS */}
             <section className="bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 p-6 space-y-6">
               <div className="pb-4 border-b border-slate-200">
-                <span className="text-[10px] font-bold text-[#461D77] uppercase tracking-widest flex items-center gap-1.5">
-                  <BarChart3 size={12} /> Variables Operativas Faena
+                <span className="text-[10px] font-bold text-[#461D77] uppercase tracking-widest block">
+                  Variables Operativas Faena
                 </span>
                 <h2 className="text-lg font-bold text-slate-900 tracking-tight mt-0.5">
                   Control de Indicadores Críticos
@@ -1689,10 +1666,7 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
                     (customColumnsData.summary.timeReal - customColumnsData.summary.timeMeta) >= (10 / 60);
                   return (
                     <div className={`p-5 rounded-2xl border flex flex-col justify-between gap-2 ${isTimeOver ? 'bg-red-50/70 border-red-200' : 'bg-slate-50 border-slate-200'}`}>
-                      <div className="flex justify-between items-center">
-                        <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Tiempo Interior Faena</span>
-                        <Clock size={14} className={isTimeOver ? 'text-red-600' : 'text-[#461D77]'} />
-                      </div>
+                      <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Tiempo Interior Faena</span>
                       <h4 className={`text-2xl font-extrabold font-mono tabular-nums ${isTimeOver ? 'text-red-600' : 'text-slate-900'}`}>
                         {customColumnsData.summary.timeReal.toFixed(2)}h
                       </h4>
@@ -1708,10 +1682,7 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
                 })()}
 
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Promedio Carga Real</span>
-                    <Scale size={14} className="text-[#461D77]" />
-                  </div>
+                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Promedio Carga Real</span>
                   <h4 className="text-2xl font-extrabold font-mono tabular-nums text-slate-900">
                     {customColumnsData.summary.loadReal.toFixed(1)} T
                   </h4>
@@ -1722,10 +1693,7 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
                 </div>
 
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Aljibes en Faena</span>
-                    <Truck size={14} className="text-[#461D77]" />
-                  </div>
+                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Aljibes en Faena</span>
                   <h4 className="text-2xl font-extrabold font-mono tabular-nums text-slate-900">
                     {(customColumnsData.summary.mqAljibesReal + customColumnsData.summary.jorqueraAljibesReal).toLocaleString()} EQ
                   </h4>
@@ -1736,10 +1704,7 @@ export const SlitDashboard: React.FC<SlitDashboardProps> = ({ data = [], onBack 
                 </div>
 
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Regulaciones Totales</span>
-                    <ClipboardCheck size={14} className="text-[#461D77]" />
-                  </div>
+                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Regulaciones Totales</span>
                   <h4 className="text-2xl font-extrabold font-mono tabular-nums text-slate-900">
                     {customColumnsData.summary.totalRegulations}
                   </h4>

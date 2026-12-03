@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  KeyRound,
   Eye,
   EyeOff,
   Lock,
@@ -167,18 +166,13 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         {/* Header Bar */}
         <div className="bg-gradient-to-r from-[#461D77] to-[#7177EC] px-6 py-5 text-white">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-white">
-                <KeyRound size={18} />
-              </div>
-              <div>
-                <h2 id="change-password-title" className="text-sm font-black tracking-tight uppercase">
-                  Cambiar Contraseña
-                </h2>
-                <p className="text-[11px] text-purple-100 mt-0.5">
-                  Actualiza tu clave de acceso personal
-                </p>
-              </div>
+            <div>
+              <h2 id="change-password-title" className="text-sm font-black tracking-tight uppercase">
+                Cambiar Contraseña
+              </h2>
+              <p className="text-[11px] text-purple-100 mt-0.5">
+                Actualiza tu clave de acceso personal
+              </p>
             </div>
             <button
               type="button"

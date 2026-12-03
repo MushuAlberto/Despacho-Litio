@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Compass, Layers, LogIn, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, LogIn } from 'lucide-react';
 
 export type ShowcaseTabId = 'inicio' | 'salar' | 'flota' | 'reportes';
 
@@ -20,7 +20,6 @@ interface ShowcaseSlide {
   headline: string;
   subtitle: string;
   spotlightSources: string[];
-  icon: React.ReactNode;
 }
 
 interface WelcomeShowcaseProps {
@@ -113,7 +112,6 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     headline: 'Inicio',
     subtitle: 'Control operacional de litio y despacho diario desde el Salar.',
     spotlightSources: ['/sda/home.png', '/sda/1.png', '/sda/3.png', '/sda/5.png'],
-    icon: <Compass size={15} />,
   },
   {
     id: 'salar',
@@ -122,7 +120,6 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     headline: 'Salar',
     subtitle: 'Ingesta validada del Reporte Stokes y monitoreo continuo por planta.',
     spotlightSources: ['/sda/2.png', '/sda/6.png', '/sda/7.png', '/sda/3.png'],
-    icon: <Layers size={15} />,
   },
   {
     id: 'flota',
@@ -131,7 +128,6 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     headline: 'Flota',
     subtitle: 'Seguimiento de llegada de equipos, regulación en ruta y cumplimiento.',
     spotlightSources: ['/sda/4.png', '/sda/8.png', '/sda/1.png'],
-    icon: <Truck size={15} />,
   },
   {
     id: 'reportes',
@@ -140,7 +136,6 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     headline: 'Reportes',
     subtitle: 'Informes operativos en PDF, cambios de turno y sincronización segura.',
     spotlightSources: ['/sda/5.png', '/sda/home.png', '/sda/6.png', '/sda/8.png'],
-    icon: <ShieldCheck size={15} />,
   },
 ];
 
@@ -545,11 +540,10 @@ export const WelcomeShowcase: React.FC<WelcomeShowcaseProps> = ({ onEnterLogin }
                   type="button"
                   onClick={() => setActiveTab(slide.id)}
                   aria-pressed={isActive}
-                  className={`relative z-10 min-h-[44px] px-3.5 sm:px-5 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD1C5] ${
+                  className={`relative z-10 min-h-[44px] px-3.5 sm:px-5 rounded-full flex items-center text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD1C5] ${
                     isActive ? 'text-white' : 'text-slate-200/75 hover:text-white'
                   }`}
                 >
-                  <span className="hidden sm:inline-flex opacity-85">{slide.icon}</span>
                   <span>{slide.label}</span>
                 </button>
               );

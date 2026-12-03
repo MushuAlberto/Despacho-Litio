@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { TrendingUp, Route, CalendarCheck, Percent, Layers, Award } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from "recharts";
 import { DailyLog, MonthSummary } from "../types";
 import { formatShortDateSpanish, getProductividadDaily } from "../data";
@@ -306,9 +305,8 @@ export function KPICards({
 
           <div>
             <div className="mt-2 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
-                <Percent className="w-3.5 h-3.5 text-[#461D77]" />
-                <span>Cumplimiento Diario</span>
+              <span className="text-xs text-slate-500 font-semibold">
+                Cumplimiento Diario
               </span>
               <span
                 className={`text-xs font-bold font-mono tabular-nums px-2.5 py-0.5 rounded-full border ${getStatusColor(
@@ -406,9 +404,8 @@ export function KPICards({
 
           <div>
             <div className="mt-2 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
-                <Route className="w-3.5 h-3.5 text-[#461D77]" />
-                <span>Vueltas Diarias</span>
+              <span className="text-xs text-slate-500 font-semibold">
+                Vueltas Diarias
               </span>
               <span
                 className={`text-xs font-bold font-mono tabular-nums px-2.5 py-0.5 rounded-full border ${getStatusColor(
@@ -524,9 +521,8 @@ export function KPICards({
 
           <div>
             <div className="mt-2 pt-2.5 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-[#461D77]" />
-                <span>Cumplimiento Productividad</span>
+              <span className="text-xs text-slate-500 font-semibold">
+                Cumplimiento Productividad
               </span>
               <span
                 className={`text-xs font-bold font-mono tabular-nums px-2.5 py-0.5 rounded-full border ${getStatusColor(
@@ -558,9 +554,8 @@ export function KPICards({
               <span className="text-xs font-black text-slate-800 tracking-tight">
                 Cumplimiento MTD ({formatMesLabel(summary.mes)})
               </span>
-              <span className="text-xs font-mono text-[#461D77] font-bold flex items-center gap-1">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>Acumulado</span>
+              <span className="text-xs font-mono text-[#461D77] font-bold">
+                Acumulado
               </span>
             </div>
 
@@ -610,9 +605,8 @@ export function KPICards({
           </div>
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
-              <CalendarCheck className="w-3.5 h-3.5 text-[#461D77]" />
-              <span>Estado Meso-Mensual</span>
+            <span className="text-xs text-slate-500 font-semibold">
+              Estado Meso-Mensual
             </span>
             <span
               className={`text-xs font-bold font-mono tabular-nums px-3 py-0.5 rounded-full border ${getStatusColor(
@@ -812,9 +806,8 @@ export function KPICards({
 
           {/* POZAS MONITOR & FOOTER STATUS */}
           <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-[#461D77]" />
-              <span>Nivel Pozas PQLC</span>
+            <span className="text-xs text-slate-500 font-semibold">
+              Nivel Pozas PQLC
             </span>
             <span
               className={`text-xs font-bold font-mono tabular-nums px-3 py-0.5 rounded-full border ${

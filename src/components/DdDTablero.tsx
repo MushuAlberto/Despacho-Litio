@@ -1,8 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-    Clock, BarChart3, TrendingUp,
-    Target, AlertCircle, Layers, Scale, Loader2
-} from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
     ResponsiveContainer, LineChart, Line, Legend, ReferenceLine, ComposedChart, Area, Cell, AreaChart, LabelList
@@ -37,20 +34,13 @@ const MetricCard: React.FC<{
     title: string;
     value: string | number;
     subtitle?: string;
-    icon: React.ReactNode;
     color: string;
-}> = React.memo(({ title, value, subtitle, icon, color }) => (
+}> = React.memo(({ title, value, subtitle, color }) => (
     <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 flex flex-col justify-between relative overflow-hidden group hover:shadow-xl transition-all duration-500">
         <div className={`absolute top-0 right-0 w-24 h-24 ${color} opacity-5 rounded-bl-[4rem] -mr-8 -mt-8 group-hover:scale-110 transition-transform`} />
-        
-        <div className="flex items-start justify-between relative z-10">
-            <div className={`p-3 rounded-2xl ${color} bg-opacity-10 text-black`}>
-                {icon}
-            </div>
-        </div>
 
-        <div className="mt-4 relative z-10">
-            <p className="text-[10px] font-black text-black uppercase tracking-widest leading-none mb-1">{title}</p>
+        <div className="relative z-10">
+            <p className="text-[10px] font-black text-black uppercase tracking-widest leading-none mb-1.5">{title}</p>
             <h3 className="text-3xl font-black text-black tracking-tighter italic tabular-nums">{value}</h3>
             {subtitle && <p className="text-[10px] text-black font-bold mt-1 uppercase tracking-tighter">{subtitle}</p>}
         </div>
@@ -333,35 +323,30 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
                     <MetricCard 
                         title="Cumplimiento Global"
                         value={`${summary.cumplimiento.toFixed(1)}%`}
-                        icon={<Target size={24} />}
                         color="bg-ionizado"
                     />
                     <MetricCard 
                         title="Tms. Reales Despachadas"
                         value={Math.round(summary.tonReal).toLocaleString()}
                         subtitle="Total consolidado por jornada"
-                        icon={<BarChart3 size={24} />}
                         color="bg-litio"
                     />
                     <MetricCard 
                         title="Tiempo Promedio SdA"
                         value={formatHoursToTime(summary.avgSda)}
                         subtitle={`Meta SQM: ${formatHoursToTime(2)}`}
-                        icon={<Clock size={24} />}
                         color="bg-mineral"
                     />
                     <MetricCard 
                         title="Tiempo Promedio N. Y."
                         value={formatHoursToTime(summary.avgPang)}
                         subtitle={`Meta SQM: ${formatHoursToTime(2)}`}
-                        icon={<Scale size={24} />}
                         color="bg-violeta"
                     />
                     <MetricCard 
                         title="Alertas Activas (DdD)"
                         value={summary.desviaciones}
                         subtitle="Puntos con desviación crítica"
-                        icon={<AlertCircle size={24} />}
                         color="bg-nucleo"
                     />
                 </div>
@@ -373,14 +358,9 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
                     <div className="xl:col-span-8 space-y-8">
                         <div className="bg-white rounded-[3rem] shadow-sm border border-slate-100 overflow-hidden">
                             <div className="p-8 border-b border-slate-50 flex items-center justify-between bg-white">
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-levanda text-nucleo rounded-2xl flex items-center justify-center shadow-inner">
-                                        <Layers size={24} />
-                                    </div>
-                                    <div className="space-y-0.5">
-                                        <h3 className="font-black text-tecnico tracking-tight uppercase text-lg italic">Matriz de Desempeño Operacional</h3>
-                                        <p className="text-[10px] text-violeta font-bold uppercase tracking-widest">Análisis por Destino y Producto</p>
-                                    </div>
+                                <div className="space-y-0.5">
+                                    <h3 className="font-black text-tecnico tracking-tight uppercase text-lg italic">Matriz de Desempeño Operacional</h3>
+                                    <p className="text-[10px] text-violeta font-bold uppercase tracking-widest">Análisis por Destino y Producto</p>
                                 </div>
                                 <div className="hidden sm:flex items-center gap-8 text-[10px] font-black uppercase tracking-widest">
                                     <div className="flex items-center gap-3">
@@ -461,9 +441,6 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
                                 <div className="space-y-1">
                                     <h4 className="text-lg font-black text-slate-800 italic tracking-tight uppercase">Tendencia de Tiempos</h4>
                                     <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-none">Últimos 10 días operacionales</p>
-                                </div>
-                                <div className="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center shadow-inner">
-                                    <TrendingUp size={24} />
                                 </div>
                             </div>
 

@@ -2,10 +2,9 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { 
   Upload, Trash2, ChevronLeft, ChevronRight, 
-  Image as ImageIcon, X, Home, Plus,
-  Maximize2, Minimize2, Play, Pause, Timer,
-  Clock, TrendingUp, Target, Users, Scale, ClipboardCheck, Truck, Loader2, RefreshCw,
-  CloudDownload, Database, CheckCircle2, AlertTriangle
+  X, Home, Plus,
+  Maximize2, Play, Pause, Loader2, RefreshCw,
+  CloudDownload, CheckCircle2, AlertTriangle
 } from 'lucide-react';
 import { collection, onSnapshot, query, setDoc, doc, deleteDoc } from 'firebase/firestore';
 import { 
@@ -370,14 +369,14 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
     const compliance = totalTonProg > 0 ? (totalTonReal / totalTonProg) * 100 : 0;
     const avgLoad = totalEqReal > 0 ? totalTonReal / totalEqReal : 0;
     return [
-      { label: "Tiempo Gral. Faena (SdA) (2:00)", value: formatHoursToTime(avgSda), icon: <Clock className="w-3.5 h-3.5" /> },
-      { label: "Tiempo Gral. Faena (NY) (2:00)", value: formatHoursToTime(avgPang), icon: <Clock className="w-3.5 h-3.5" /> },
-      { label: "Productividad Diaria", value: `${productivity.toFixed(1)} T/H`, icon: <TrendingUp className="w-3.5 h-3.5" /> },
-      { label: "Carga Real Despachada", value: `${formatNumberWithDecimals(totalTonReal, 2)} Ton`, icon: <Truck className="w-3.5 h-3.5" /> },
-      { label: "Cumplimiento Programa", value: `${compliance.toFixed(1)}%`, icon: <Target className="w-3.5 h-3.5" />, status: compliance < 90 ? 'danger' : 'normal' },
-      { label: "Intensidad de Flota", value: `${totalEqReal} EQ`, icon: <Users className="w-3.5 h-3.5" /> },
-      { label: "Factor de Carga (Eficiencia)", value: `${avgLoad.toFixed(1)} T/EQ`, icon: <Scale className="w-3.5 h-3.5" /> },
-      { label: "PROMEDIO DE % DE REGULACIÓN", value: `${Math.round(avgReg)}%`, icon: <ClipboardCheck className="w-3.5 h-3.5" /> },
+      { label: "Tiempo Gral. Faena (SdA) (2:00)", value: formatHoursToTime(avgSda) },
+      { label: "Tiempo Gral. Faena (NY) (2:00)", value: formatHoursToTime(avgPang) },
+      { label: "Productividad Diaria", value: `${productivity.toFixed(1)} T/H` },
+      { label: "Carga Real Despachada", value: `${formatNumberWithDecimals(totalTonReal, 2)} Ton` },
+      { label: "Cumplimiento Programa", value: `${compliance.toFixed(1)}%`, status: compliance < 90 ? 'danger' : 'normal' },
+      { label: "Intensidad de Flota", value: `${totalEqReal} EQ` },
+      { label: "Factor de Carga (Eficiencia)", value: `${avgLoad.toFixed(1)} T/EQ` },
+      { label: "PROMEDIO DE % DE REGULACIÓN", value: `${Math.round(avgReg)}%` },
     ];
   }, []);
 
@@ -1071,10 +1070,9 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
 
             {lastSyncedDate && (
               <div
-                className="hidden xl:flex items-center gap-1.5 text-xs font-mono tabular-nums text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1"
+                className="hidden xl:flex items-center text-xs font-mono tabular-nums text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1"
                 title={`Datos cargados desde Firebase para la jornada ${formatDateToCL(lastSyncedDate)}.`}
               >
-                <Database size={12} className="text-emerald-600 shrink-0" />
                 <span>Nube: {formatDateToCL(lastSyncedDate)}</span>
               </div>
             )}
@@ -1158,8 +1156,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                 <span>{autoPlay ? 'Pausar' : 'Autoplay'}</span>
               </button>
 
-              <div className="flex items-center gap-1.5 px-2">
-                <Timer size={12} className="text-slate-500" />
+              <div className="flex items-center px-2">
                 <select
                   value={intervalTime}
                   onChange={(e) => setIntervalTime(Number(e.target.value))}
@@ -1225,9 +1222,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
       <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full space-y-8">
         {isLoadingFirebase && sortedImages.length === 0 ? (
           <div className="w-full h-[55vh] border-2 border-dashed rounded-3xl border-slate-300 bg-white/90 backdrop-blur-md shadow-xl shadow-slate-200/40 flex flex-col items-center justify-center space-y-3">
-            <div className="w-12 h-12 bg-[#461D77]/10 border border-[#461D77]/20 rounded-2xl flex items-center justify-center text-[#461D77]">
-              <Loader2 size={24} className="animate-spin" />
-            </div>
+            <Loader2 size={24} className="animate-spin text-[#461D77]" />
             <div className="text-center">
               <h2 className="text-base font-bold text-slate-900 tracking-tight">
                 Cargando datos desde Firebase
@@ -1239,7 +1234,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
           </div>
         ) : sortedImages.length === 0 ? (
           <div
-            className={`w-full h-[55vh] border-2 border-dashed rounded-3xl flex flex-col items-center justify-center space-y-4 transition-all shadow-xl shadow-slate-200/40 ${
+            className={`w-full h-[55vh] border-2 border-dashed rounded-3xl flex flex-col items-center justify-center space-y-2 transition-all shadow-xl shadow-slate-200/40 ${
               dragActive
                 ? 'border-[#461D77] bg-[#461D77]/5'
                 : 'border-slate-300 bg-white/90 backdrop-blur-md'
@@ -1255,9 +1250,6 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
               handleFileUpload(e.dataTransfer.files);
             }}
           >
-            <div className="w-14 h-14 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-center text-[#461D77]">
-              <ImageIcon size={28} />
-            </div>
             <div className="text-center">
               <h2 className="text-lg font-bold text-slate-900 tracking-tight">
                 No hay imágenes cargadas
@@ -1481,10 +1473,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                 <div className="grid grid-cols-4 gap-4">
                   {novandinoKPIs?.map((kpi, idx) => (
                     <div key={idx} className="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col gap-1.5">
-                      <div className="flex items-center gap-1.5 text-slate-500">
-                        {kpi.icon}
-                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{kpi.label}</span>
-                      </div>
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{kpi.label}</span>
                       <span className={`text-xl font-black font-mono tabular-nums ${kpi.status === 'danger' ? 'text-rose-600' : 'text-slate-900'} tracking-tight`}>
                         {kpi.value}
                       </span>
@@ -1559,10 +1548,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
                 <div className="grid grid-cols-4 gap-4">
                   {sqmKPIs?.map((kpi, idx) => (
                     <div key={idx} className="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col gap-1.5">
-                      <div className="flex items-center gap-1.5 text-slate-500">
-                        {kpi.icon}
-                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{kpi.label}</span>
-                      </div>
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{kpi.label}</span>
                       <span className={`text-xl font-black font-mono tabular-nums ${kpi.status === 'danger' ? 'text-rose-600' : 'text-slate-900'} tracking-tight`}>
                         {kpi.value}
                       </span>

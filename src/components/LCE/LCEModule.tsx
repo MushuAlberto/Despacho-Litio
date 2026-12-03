@@ -10,7 +10,7 @@ import { KPICards } from "./components/KPICards";
 import { OtrosDatosTable } from "./components/OtrosDatosTable";
 import { DashboardCharts } from "./components/DashboardCharts";
 import { downloadExcelTemplate, parseUploadedExcel } from "./utils/excelGenerator";
-import { BarChart3, AlertCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ExcelOverrides } from "./types";
 import { NovandinoLogo } from "../BrandLogo";
@@ -561,8 +561,7 @@ export default function LCEModule({ currentUser, onBack }: { currentUser: System
               </p>
             </div>
 
-            <div className="flex items-center justify-center gap-2 pt-1">
-              <BarChart3 className="w-4 h-4 text-[#461D77]" />
+            <div className="flex items-center justify-center pt-1">
               <h2 className="text-xs font-bold tracking-wider text-[#461D77] uppercase">
                 Estadísticas e Indicadores Clave
               </h2>

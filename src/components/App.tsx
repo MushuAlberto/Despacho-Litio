@@ -1,10 +1,9 @@
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import * as XLSX from 'xlsx';
 import {
-  Upload, Loader2,
-  Home, Truck, Image as ImageIcon,
-  Clock, BarChart3, TrendingUp, Target, Users, Scale, ClipboardCheck, Download,
-  ArrowLeft, ChevronLeft, ChevronRight, PanelLeft, PanelLeftClose
+  Loader2,
+  Home,
+  ArrowLeft, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import ChartCard from './ChartCard';
 import ProductDetailSection from './ProductDetailSection';
@@ -24,7 +23,6 @@ import { CumplimientoJorquera } from './PQL/CumplimientoJorquera';
 import { InformeOperativo } from './PQL/InformeOperativo';
 import { ModuloStokes } from './ModuloStokes';
 import { ProyeccionModule } from './ProyeccionModule';
-import { CloudUpload } from 'lucide-react';
 import { cleanNumeric, parseExcelTime, formatHoursToTime, formatDateToCL, downloadBackupJSON, syncBackupToFirebase, normalizeHeader, formatNumberWithDecimals, separateBischofitaByDest, isProductNovandino, isProductSQM, formatCLB } from '../utils/dataProcessor';
 import { NovandinoLogo } from './BrandLogo';
 import { GmailSendButton } from './GmailSendButton';
@@ -860,53 +858,45 @@ const App: React.FC = () => {
     };
 
     return [
-      { 
-        label: "Tiempo Gral. Faena (SdA) (2:00)", 
-        value: formatHoursToTime(avgSda), 
-        icon: <Clock className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(avgSda, prev?.avgSda, 'time', 'min', true) 
+      {
+        label: "Tiempo Gral. Faena (SdA) (2:00)",
+        value: formatHoursToTime(avgSda),
+        comparison: getComparisonObj(avgSda, prev?.avgSda, 'time', 'min', true)
       },
-      { 
-        label: "Tiempo Gral. Faena (NY) (2:00)", 
-        value: formatHoursToTime(avgPang), 
-        icon: <Clock className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(avgPang, prev?.avgPang, 'time', 'min', true) 
+      {
+        label: "Tiempo Gral. Faena (NY) (2:00)",
+        value: formatHoursToTime(avgPang),
+        comparison: getComparisonObj(avgPang, prev?.avgPang, 'time', 'min', true)
       },
-      { 
-        label: "Productividad Diaria", 
-        value: `${productivity.toFixed(1)} T/H`, 
-        icon: <TrendingUp className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(productivity, prev?.productivity, 'decimal', 'T/H', false) 
+      {
+        label: "Productividad Diaria",
+        value: `${productivity.toFixed(1)} T/H`,
+        comparison: getComparisonObj(productivity, prev?.productivity, 'decimal', 'T/H', false)
       },
-      { 
-        label: "Carga Real Despachada", 
-        value: `${formatNumberWithDecimals(totalTonReal, 2)} Ton`, 
-        icon: <Truck className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(totalTonReal, prev?.totalTonReal, 'number', 'Ton', false) 
+      {
+        label: "Carga Real Despachada",
+        value: `${formatNumberWithDecimals(totalTonReal, 2)} Ton`,
+        comparison: getComparisonObj(totalTonReal, prev?.totalTonReal, 'number', 'Ton', false)
       },
-      { 
-        label: "Cumplimiento Programa", 
-        value: `${compliance.toFixed(1)}%`, 
-        icon: <Target className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(compliance, prev?.compliance, 'percent', '%', false) 
+      {
+        label: "Cumplimiento Programa",
+        value: `${compliance.toFixed(1)}%`,
+        comparison: getComparisonObj(compliance, prev?.compliance, 'percent', '%', false)
       },
-      { 
-        label: "Intensidad de Flota", 
-        value: `${totalEqReal} EQ`, 
-        icon: <Users className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(totalEqReal, prev?.totalEqReal, 'number', 'EQ', false) 
+      {
+        label: "Intensidad de Flota",
+        value: `${totalEqReal} EQ`,
+        comparison: getComparisonObj(totalEqReal, prev?.totalEqReal, 'number', 'EQ', false)
       },
-      { 
-        label: "Factor de Carga (Eficiencia)", 
-        value: `${avgLoad.toFixed(1)} T/EQ`, 
-        icon: <Scale className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(avgLoad, prev?.avgLoad, 'decimal', 'T/EQ', false) 
+      {
+        label: "Factor de Carga (Eficiencia)",
+        value: `${avgLoad.toFixed(1)} T/EQ`,
+        comparison: getComparisonObj(avgLoad, prev?.avgLoad, 'decimal', 'T/EQ', false)
       },
-      { 
-        label: "Promedio % de Regulación", 
-        value: `${Math.round(avgReg)}%`, 
-        icon: <ClipboardCheck className="w-3.5 h-3.5" />, 
-        comparison: getComparisonObj(avgReg, prev?.avgReg, 'percent', '%', false) 
+      {
+        label: "Promedio % de Regulación",
+        value: `${Math.round(avgReg)}%`,
+        comparison: getComparisonObj(avgReg, prev?.avgReg, 'percent', '%', false)
       },
     ].filter(item => {
       if (view === 'informe-novandino' && item.label.startsWith("Tiempo Gral. Faena (NY)")) {
@@ -1192,9 +1182,7 @@ const App: React.FC = () => {
           <div className="max-w-5xl mx-auto p-6 sm:p-8 space-y-6" id="dashboard-report">
             {rawData.length === 0 ? (
               <div className="bg-white/90 backdrop-blur-md rounded-[2.2rem] shadow-xl border border-white py-20 px-8 flex flex-col items-center text-center space-y-6 max-w-xl mx-auto mt-8">
-                <div className="w-16 h-16 bg-[#461D77]/10 rounded-2xl flex items-center justify-center text-[#461D77]">
-                  <BarChart3 size={28} />
-                </div>
+                <NovandinoLogo className="h-12 w-auto" variant="small" />
                 <div>
                   <h2 className="text-2xl font-black text-slate-800 tracking-tight uppercase mb-1.5">Gestión de Despacho Litio</h2>
                   <p className="text-sm text-slate-500">Cargue un archivo base Excel en el panel izquierdo para iniciar el informe.</p>
@@ -1302,12 +1290,7 @@ const App: React.FC = () => {
                                   ? 'bg-gradient-to-br from-[#461D77] to-[#311042] text-white border-[#461D77] shadow-md'
                                   : 'bg-white text-slate-800 border-slate-200/80 shadow-xs'
                               }`}>
-                                <div className="flex items-start gap-2.5">
-                                  <div className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
-                                    isFeatured ? 'bg-white/15 text-[#4FD1C5]' : 'bg-[#461D77]/10 text-[#461D77]'
-                                  }`}>
-                                    {kpi.icon}
-                                  </div>
+                                <div className="flex items-start">
                                   <span className={`text-[10px] font-bold uppercase tracking-wider leading-tight block ${
                                     isFeatured ? 'text-purple-100' : 'text-slate-500'
                                   }`}>

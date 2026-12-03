@@ -4,7 +4,7 @@
  */
 
 import React, { useRef, useState, useEffect } from "react";
-import { Upload, RefreshCw, Calendar, FileSpreadsheet, CheckCircle2, AlertCircle, ShieldCheck, Download, Check, Loader2 } from "lucide-react";
+import { Upload, RefreshCw, CheckCircle2, AlertCircle, Download, Check, Loader2 } from "lucide-react";
 import { formatFullDateSpanish } from "../data";
 
 interface DashboardHeaderProps {
@@ -110,32 +110,19 @@ export function DashboardHeader({
     <header className="w-full bg-white/90 backdrop-blur-md text-slate-800 rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40">
       {/* Top Bar: Brand Logo & Information */}
       <div className="flex flex-col lg:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-100">
-        {/* NOVANDINO Mark & Slogan */}
-        <div className="flex items-center gap-3 self-start lg:self-center">
-          <div className="flex items-center justify-center w-11 h-11 bg-gradient-to-br from-[#461D77] to-[#7177EC] rounded-2xl shrink-0 shadow-md shadow-[#461D77]/20">
-            <svg
-              viewBox="0 0 100 100"
-              className="w-6 h-6 fill-none stroke-current text-white"
-              strokeWidth="9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M25 80 V20 L75 80 V20" />
-            </svg>
+        {/* NOVANDINO Brand Info */}
+        <div className="self-start lg:self-center">
+          <div className="flex items-center gap-2">
+            <span className="font-black text-lg tracking-tight text-slate-800">
+              Novandino
+            </span>
+            <span className="text-xs font-bold text-[#461D77] bg-[#461D77]/10 px-2 py-0.5 rounded-full">
+              Litio
+            </span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-black text-lg tracking-tight text-slate-800">
-                Novandino
-              </span>
-              <span className="text-xs font-bold text-[#461D77] bg-[#461D77]/10 px-2 py-0.5 rounded-full">
-                Litio
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 font-medium">
-              Somos litio, somos futuro
-            </p>
-          </div>
+          <p className="text-[11px] text-slate-400 font-medium">
+            Somos litio, somos futuro
+          </p>
         </div>
 
         {/* Corporate Titles */}
@@ -160,9 +147,8 @@ export function DashboardHeader({
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5 pt-5">
         {/* Date Selection Control */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#461D77]" />
-            <span>Fecha de Reporte (Día de Control)</span>
+          <label className="text-xs font-bold text-slate-600">
+            Fecha de Reporte (Día de Control)
           </label>
           <select
             value={selectedDate}
@@ -188,9 +174,8 @@ export function DashboardHeader({
 
         {/* Excel File Upload Area */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
-            <FileSpreadsheet className="w-3.5 h-3.5 text-[#461D77]" />
-            <span>Matriz de Datos (Excel / XLSM / CSV)</span>
+          <label className="text-xs font-bold text-slate-600">
+            Matriz de Datos (Excel / XLSM / CSV)
           </label>
 
           <div className="flex gap-2">
@@ -245,7 +230,6 @@ export function DashboardHeader({
                   : "Habilitar reprogramaciones y edición LCE"
               }
             >
-              <ShieldCheck className="w-4 h-4" />
               <span>{isEditingLce ? "Guardar" : "Editar LCE"}</span>
             </button>
           </div>

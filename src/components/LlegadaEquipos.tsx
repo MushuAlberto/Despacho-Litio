@@ -2,8 +2,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import * as XLSX from 'xlsx';
 import {
-  Upload, Download, Calendar,
-  MapPin, Clock, ArrowLeft, Truck, FileText, ChevronDown, Filter, Loader2, AlertCircle
+  Upload, ArrowLeft, FileText, Loader2
 } from 'lucide-react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -175,8 +174,10 @@ const CompanyLogo: React.FC<{ company: string; className?: string }> = ({ compan
 
   return (
     <div className={`flex flex-col items-center justify-center p-2 text-center h-full w-full text-violeta ${className}`}>
-      <Truck size={36} className="text-[#461D77]" />
-      <span className="text-[8px] font-black tracking-tight text-[#461D77] uppercase leading-none mt-1">{company.slice(0, 12)}</span>
+      <div className="w-12 h-12 rounded-2xl bg-[#461D77]/10 border border-[#461D77]/20 flex items-center justify-center font-black text-sm text-[#461D77]">
+        {compUpper.slice(0, 3) || 'TR'}
+      </div>
+      <span className="text-[8px] font-black tracking-tight text-[#461D77] uppercase leading-none mt-1.5">{company.slice(0, 12)}</span>
     </div>
   );
 };
@@ -508,25 +509,17 @@ export const LlegadaEquipos: React.FC<LlegadaEquiposProps> = ({ currentUser, onB
 
       <main className="flex-1 p-6 max-w-[1400px] mx-auto w-full space-y-6">
         {data.length === 0 ? (
-          <div className="h-[68vh] flex flex-col items-center justify-center text-center space-y-5 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-3xl p-8 shadow-xl shadow-slate-200/40">
-            <div className="w-16 h-16 bg-[#461D77]/10 rounded-2xl flex items-center justify-center text-[#461D77] border border-[#461D77]/20">
-              <Truck size={32} />
-            </div>
-            <div className="space-y-1.5">
-              <h2 className="text-xl font-black text-slate-800 tracking-tight">Bitácora de Llegada de Equipos</h2>
-              <p className="text-slate-500 max-w-md text-xs leading-relaxed">
-                Cargue el reporte Excel de jornada para visualizar el flujo horario de entrada por transportista y destino.
-              </p>
-            </div>
+          <div className="h-[68vh] flex flex-col items-center justify-center text-center space-y-3 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-3xl p-8 shadow-xl shadow-slate-200/40">
+            <h2 className="text-xl font-black text-slate-800 tracking-tight">Bitácora de Llegada de Equipos</h2>
+            <p className="text-slate-500 max-w-md text-xs leading-relaxed">
+              Cargue el reporte Excel de jornada para visualizar el flujo horario de entrada por transportista y destino.
+            </p>
           </div>
         ) : (
           <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 no-print">
               <div className="lg:col-span-4 bg-white/90 backdrop-blur-md p-5 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-3">
-                <div className="flex items-center gap-2 text-[#461D77]">
-                  <Filter size={14} />
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Empresa Transportista</span>
-                </div>
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Empresa Transportista</span>
                 <select
                   value={selectedCompany}
                   onChange={(e) => setSelectedCompany(e.target.value)}
@@ -731,14 +724,9 @@ export const LlegadaEquipos: React.FC<LlegadaEquiposProps> = ({ currentUser, onB
       </main>
 
       <footer className="bg-white/80 backdrop-blur-md border-t border-slate-200/80 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 no-print">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#461D77]/10 border border-[#461D77]/15 flex items-center justify-center text-[#461D77]">
-            <Calendar size={15} />
-          </div>
-          <div>
-            <span className="block text-[11px] font-bold text-slate-800">Sistema de Gestión Logística</span>
-            <span className="text-[10px] font-mono text-slate-400">v3.10.0</span>
-          </div>
+        <div>
+          <span className="block text-[11px] font-bold text-slate-800">Sistema de Gestión Logística</span>
+          <span className="text-[10px] font-mono text-slate-400">v3.10.0</span>
         </div>
         <p className="text-[10px] font-mono text-slate-400 uppercase tracking-wider text-center md:text-right">
           Novandino Litio · Uso Interno

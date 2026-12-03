@@ -11,7 +11,6 @@ import {
   Eye, 
   EyeOff, 
   RotateCcw, 
-  Sparkles,
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
@@ -263,7 +262,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                   className="text-[10px] font-extrabold text-[#7177ec] hover:text-[#461D77] flex items-center gap-1 transition-colors cursor-pointer"
                   title="Cargar clave inicial en el campo"
                 >
-                  <Sparkles size={11} /> Usar clave inicial ({defaultPasswordForUser})
+                  Usar clave inicial ({defaultPasswordForUser})
                 </button>
               )}
             </div>

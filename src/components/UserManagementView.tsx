@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { db, logActivity, SystemUser, INITIAL_PREDEFINED_USERS, isFirestoreWriteBlocked, waitForFirestoreReady, isQuotaExceededError, isConnectionUnavailableError } from '../services/firebase';
 import { collection, getDocs, doc, setDoc, deleteDoc, getDoc } from 'firebase/firestore';
-import { Lock, Plus, Trash2, ArrowLeft, Loader2, CheckCircle, ShieldAlert, X, Cpu, Save } from 'lucide-react';
+import { Lock, Plus, Trash2, ArrowLeft, Loader2, CheckCircle, ShieldAlert, X, Save } from 'lucide-react';
 import { authenticatedFetch } from '../auth/authenticatedFetch';
 
 interface UserManagementViewProps {
@@ -504,8 +504,8 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({ currentU
                   <span className="text-[10px] font-bold tracking-wider text-[#461D77] uppercase">
                     Motores de Análisis
                   </span>
-                  <h2 className="text-base font-black text-slate-900 tracking-tight mt-0.5 flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-[#461D77]" /> Configuración de IA
+                  <h2 className="text-base font-black text-slate-900 tracking-tight mt-0.5">
+                    Configuración de IA
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Define los motores activos y el comportamiento por defecto.
@@ -690,10 +690,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({ currentU
                               Probando...
                             </>
                           ) : (
-                            <>
-                              <Cpu size={12} className="text-[#461D77]" />
-                              Probar Gemini
-                            </>
+                            <span>Probar Gemini</span>
                           )}
                         </button>
 
@@ -709,10 +706,7 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({ currentU
                               Probando...
                             </>
                           ) : (
-                            <>
-                              <Cpu size={12} className="text-slate-500" />
-                              Probar Gemma
-                            </>
+                            <span>Probar Gemma</span>
                           )}
                         </button>
                       </div>

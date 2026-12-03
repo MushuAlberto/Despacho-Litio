@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import * as XLSX from 'xlsx';
-import { Upload, FileSpreadsheet, Download, AlertCircle, CheckCircle2, FileText, TrendingUp, ArrowLeft, Image, Loader2 } from 'lucide-react';
+import { Upload, Download, AlertCircle, CheckCircle2, FileText, ArrowLeft, Image, Loader2 } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import CambioAnalisisComparativoChart, { formatDecimalToHHMM } from './CambioAnalisisComparativoChart';
 import CambioAnalisisProductoChart from './CambioAnalisisProductoChart';
@@ -118,8 +118,8 @@ const AnalysisPanel: React.FC<AnalysisPanelProps> = React.memo(({
 
         text += `### **Análisis de Desviaciones de Desempeño**\n\n`;
         text += typeof navigator !== 'undefined' && !navigator.onLine
-          ? `📡 *Nota: Análisis generado en modo local sin conexión. El resumen fue almacenado en IndexedDB para respaldo operativo.*`
-          : `⚠️ *Nota: La funcionalidad de Inteligencia Artificial para análisis extendido ha sido desactivada temporalmente por el Administrador de la plataforma o para su usuario. Para volver a habilitar reportes enriquecidos con IA, active el interruptor correspondiente en el Panel de Usuarios o consulte con el Administrador.*`;
+          ? `*Nota: Análisis generado en modo local sin conexión. El resumen fue almacenado en IndexedDB para respaldo operativo.*`
+          : `*Nota: La funcionalidad de Inteligencia Artificial para análisis extendido ha sido desactivada temporalmente por el Administrador de la plataforma o para su usuario. Para volver a habilitar reportes enriquecidos con IA, active el interruptor correspondiente en el Panel de Usuarios o consulte con el Administrador.*`;
 
         setAnalysis(text);
       } else {
@@ -266,14 +266,9 @@ const AnalysisPanel: React.FC<AnalysisPanelProps> = React.memo(({
       {/* Panel de Análisis Operativo */}
       <div className="bg-gradient-to-br from-[#461D77] via-[#3B1766] to-[#260D45] rounded-3xl p-6 md:p-8 border border-white/15 shadow-2xl shadow-[#461D77]/20 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="bg-white/15 border border-white/20 p-2.5 rounded-2xl">
-              <TrendingUp className="w-4 h-4 text-[#4FD1C5]" />
-            </div>
-            <div>
-              <h4 className="text-white text-xs font-black uppercase tracking-wider">Resumen y Análisis Operativo</h4>
-              <p className="text-purple-200/80 text-xs">Compilación analítica de desempeño del turno</p>
-            </div>
+          <div>
+            <h4 className="text-white text-xs font-black uppercase tracking-wider">Resumen y Análisis Operativo</h4>
+            <p className="text-purple-200/80 text-xs">Compilación analítica de desempeño del turno</p>
           </div>
           
           <div className="flex flex-wrap items-center gap-2">
@@ -930,10 +925,7 @@ export default function CambioDeTurno({ onBack }: CambioDeTurnoProps) {
           onDrop={handleDrop}
           className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex flex-col items-center justify-center border-2 border-dashed border-[#7177EC] m-4 rounded-3xl transition-opacity duration-150 ease-out"
         >
-          <div className="text-center p-8 space-y-3 max-w-md pointer-events-none bg-white border border-slate-200 rounded-3xl shadow-2xl">
-            <div className="mx-auto w-14 h-14 bg-[#461D77]/10 border border-[#461D77]/20 rounded-2xl flex items-center justify-center text-[#461D77]">
-              <Upload className="w-6 h-6" />
-            </div>
+          <div className="text-center p-8 space-y-2.5 max-w-md pointer-events-none bg-white border border-slate-200 rounded-3xl shadow-2xl">
             <h2 className="text-lg font-black text-slate-800 tracking-tight">
               Suelta para Procesar
             </h2>
@@ -1083,10 +1075,8 @@ export default function CambioDeTurno({ onBack }: CambioDeTurnoProps) {
           }`}
         >
           {isUploading ? (
-            <div className="flex flex-col items-center space-y-5 max-w-md w-full text-center">
-              <div className="relative flex items-center justify-center w-16 h-16 bg-[#461D77]/10 border border-[#461D77]/20 rounded-2xl">
-                <Loader2 className="w-7 h-7 text-[#461D77] animate-spin" />
-              </div>
+            <div className="flex flex-col items-center space-y-4 max-w-md w-full text-center">
+              <Loader2 className="w-7 h-7 text-[#461D77] animate-spin" />
               <div className="space-y-1.5 w-full">
                 <div className="flex items-center justify-between text-xs font-bold text-slate-800">
                   <span>Procesando archivo operativo</span>
@@ -1105,9 +1095,6 @@ export default function CambioDeTurno({ onBack }: CambioDeTurnoProps) {
             </div>
           ) : (
             <div className="flex flex-col items-center text-center space-y-5 max-w-lg">
-              <div className="w-14 h-14 bg-[#461D77]/10 border border-[#461D77]/20 rounded-2xl flex items-center justify-center text-[#461D77]">
-                <Upload className="w-6 h-6" />
-              </div>
               <div className="space-y-1.5">
                 <h2 className="text-lg font-black text-slate-800 tracking-tight">
                   Cargar Planilla de Turno
@@ -1117,14 +1104,10 @@ export default function CambioDeTurno({ onBack }: CambioDeTurnoProps) {
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 text-xs font-mono text-slate-400 border-y border-slate-200 py-2 px-4">
-                <span className="inline-flex items-center gap-1.5">
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" /> Excel Base
-                </span>
+              <div className="flex items-center gap-4 text-xs font-mono text-slate-500 border-y border-slate-200 py-2 px-4">
+                <span>Excel Base</span>
                 <span aria-hidden="true" className="text-slate-300">·</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-amber-600" /> JSON Justificaciones
-                </span>
+                <span>JSON Justificaciones</span>
               </div>
 
               <div className="pt-1 flex flex-col sm:flex-row items-center gap-3">

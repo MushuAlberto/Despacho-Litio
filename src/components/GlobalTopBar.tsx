@@ -11,7 +11,6 @@ import {
   Activity,
   Users,
   Shield,
-  Sparkles,
   Command,
   KeyRound
 } from 'lucide-react';

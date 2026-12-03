@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Lock, X, KeyRound, AlertCircle } from 'lucide-react';
+import { X, KeyRound, AlertCircle } from 'lucide-react';
 
 interface PasswordPromptProps {
   onSuccess: () => void;
@@ -36,16 +36,11 @@ export const PasswordPrompt: React.FC<PasswordPromptProps> = ({
         ${error ? 'border-rose-500' : 'border-white'}
       `}>
         <div className="flex justify-between items-start mb-6 pb-4 border-b border-slate-100">
-          <div className="flex items-start gap-3">
-            <div className="w-11 h-11 bg-[#461D77]/10 border border-[#461D77]/15 rounded-2xl flex items-center justify-center text-[#461D77] shrink-0">
-              <Lock size={18} />
-            </div>
-            <div>
-              <h2 className="text-lg font-black text-slate-800 tracking-tight">Acceso Restringido</h2>
-              <p className="text-xs font-medium text-slate-400 mt-0.5">
-                Módulo: {moduleName}
-              </p>
-            </div>
+          <div>
+            <h2 className="text-lg font-black text-slate-800 tracking-tight">Acceso Restringido</h2>
+            <p className="text-xs font-medium text-slate-400 mt-0.5">
+              Módulo: {moduleName}
+            </p>
           </div>
           <button
             onClick={onCancel}

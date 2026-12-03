@@ -5,8 +5,7 @@ import {
   Legend, LabelList, LineChart, Line, Tooltip
 } from 'recharts';
 import {
-  Package, Truck, Target, MapPin,
-  ClipboardEdit, AlertCircle, Loader2, Sparkles
+  AlertCircle, Loader2
 } from 'lucide-react';
 import { formatDateToCL, formatNumberWithDecimals } from '../utils/dataProcessor';
 import { db, isQuotaExceededError, isConnectionUnavailableError, waitForFirestoreReady } from '../services/firebase';
@@ -33,7 +32,7 @@ interface ProductDetailSectionProps {
   allData?: any[];
 }
 
-const MetricCard = ({ icon, label, value, diff, unit = '', isPerc = false }: any) => {
+const MetricCard = ({ label, value, diff, unit = '', isPerc = false }: any) => {
   const isPositive = diff > 0;
   const colorClass = isPerc
     ? (value === '100.0%' ? 'text-emerald-600' : 'text-[#461D77]')
@@ -42,8 +41,7 @@ const MetricCard = ({ icon, label, value, diff, unit = '', isPerc = false }: any
   return (
     <div className="p-4 md:p-5 flex flex-col justify-between space-y-2.5 bg-white">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-slate-500">
-          {icon}
+        <div className="flex items-center text-slate-500">
           <p className="text-[10px] font-bold uppercase tracking-wider">{label}</p>
         </div>
         {diff !== undefined && (
@@ -505,12 +503,11 @@ export const ProductDetailSection: React.FC<ProductDetailSectionProps> = ({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200/80 rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden shadow-xs">
-        <MetricCard icon={<Package className="w-4 h-4 text-[#461D77]" />} label="Carga Real" value={`${formatNumberWithDecimals(stats.tonReal, 2)} Ton`} diff={stats.tonDiff} unit="vs Prog" />
-        <MetricCard icon={<Truck className="w-4 h-4 text-[#461D77]" />} label="Flota Real" value={`${stats.eqReal} EQ`} diff={stats.eqDiff} unit="vs Prog" />
-        <MetricCard icon={<Target className="w-4 h-4 text-[#461D77]" />} label="Cumplimiento" value={`${stats.compliance.toFixed(1)}%`} diff={stats.compliance - 100} isPerc />
+        <MetricCard label="Carga Real" value={`${formatNumberWithDecimals(stats.tonReal, 2)} Ton`} diff={stats.tonDiff} unit="vs Prog" />
+        <MetricCard label="Flota Real" value={`${stats.eqReal} EQ`} diff={stats.eqDiff} unit="vs Prog" />
+        <MetricCard label="Cumplimiento" value={`${stats.compliance.toFixed(1)}%`} diff={stats.compliance - 100} isPerc />
         <div className="p-4 md:p-5 flex flex-col justify-between space-y-2.5 bg-white">
-          <div className="flex items-center gap-2 text-slate-500">
-            <MapPin className="w-4 h-4 text-[#461D77]" />
+          <div className="flex items-center text-slate-500">
             <span className="text-[10px] font-bold uppercase tracking-wider">Destino Crítico</span>
           </div>
           <p className="text-lg font-black text-slate-800 leading-tight truncate uppercase">{stats.mainDest}</p>
@@ -548,8 +545,7 @@ export const ProductDetailSection: React.FC<ProductDetailSectionProps> = ({
       {hasAnyDeviation && (
         <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200/80 flex flex-col space-y-3.5 no-print">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <ClipboardEdit className="w-4 h-4 text-[#461D77]" />
+            <div className="flex items-center">
               <span className="text-xs font-black text-slate-800 uppercase tracking-wider">
                 Justificación de Desempeño
               </span>
@@ -615,7 +611,6 @@ export const ProductDetailSection: React.FC<ProductDetailSectionProps> = ({
                 disabled={isRefining || !justification.trim()}
                 className="flex items-center gap-1.5 px-4 py-2 bg-[#461D77] hover:bg-[#36155E] disabled:bg-slate-200 text-white disabled:text-slate-400 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed shadow-xs"
               >
-                <Sparkles className="w-3.5 h-3.5" />
                 <span>Optimizar con IA</span>
               </button>
             )}

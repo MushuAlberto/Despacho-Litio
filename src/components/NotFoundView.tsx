@@ -9,7 +9,6 @@ import {
   Layers,
   FileText,
   Truck,
-  Sparkles,
   ShieldAlert
 } from 'lucide-react';
 import { AppView } from './App';
@@ -119,8 +118,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
 
         {/* Suggested Modules Section */}
         <div className="pt-5 border-t border-slate-100 text-left">
-          <div className="flex items-center gap-2 mb-3">
-            <Sparkles size={13} className="text-[#461D77]" />
+          <div className="mb-3">
             <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Módulos disponibles
             </h3>

@@ -1,9 +1,8 @@
 
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { 
-  ArrowLeft, History, Calendar, ChevronRight, FileCheck, ClipboardList,
-  MessageSquare, Download, Upload, AlertCircle, Trash2, Lock, ShieldAlert, X,
-  Cloud, CloudUpload, CloudDownload, Database, RefreshCw, CheckCircle2
+  ArrowLeft, ChevronRight, Download, Upload, Trash2, Lock, ShieldAlert, X,
+  CloudUpload, CloudDownload, RefreshCw, CheckCircle2
 } from 'lucide-react';
 import { formatDateToCL, downloadBackupJSON, syncBackupToFirebase } from '../utils/dataProcessor';
 import { 
@@ -263,18 +262,13 @@ export const MemoryModule: React.FC<MemoryModuleProps> = ({ data, onBack, onSele
             <ArrowLeft size={18} />
           </button>
           <div className="h-6 w-px bg-slate-200" />
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-[#461D77]/10 text-[#461D77] border border-[#461D77]/15 rounded-xl">
-              <History size={18} />
-            </div>
-            <div>
-              <h1 className="text-lg font-black text-slate-800 tracking-tight leading-tight">
-                Memoria Operativa y Nube Firebase
-              </h1>
-              <p className="text-xs text-slate-400 font-medium">
-                Archivo de historiales JSON sincronizado
-              </p>
-            </div>
+          <div>
+            <h1 className="text-lg font-black text-slate-800 tracking-tight leading-tight">
+              Memoria Operativa y Nube Firebase
+            </h1>
+            <p className="text-xs text-slate-400 font-medium">
+              Archivo de historiales JSON sincronizado
+            </p>
           </div>
         </div>
 
@@ -329,11 +323,8 @@ export const MemoryModule: React.FC<MemoryModuleProps> = ({ data, onBack, onSele
         )}
 
         {/* Cloud Sync Banner Card */}
-        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-3xl p-6 flex items-start gap-4 shadow-xl shadow-slate-200/40">
-          <div className="p-3 bg-[#461D77]/10 border border-[#461D77]/15 rounded-2xl text-[#461D77] shrink-0">
-            <Database size={20} />
-          </div>
-          <div className="space-y-1 flex-1">
+        <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-3xl p-6 shadow-xl shadow-slate-200/40">
+          <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
               <span className="font-bold text-[#461D77]">Firebase Firestore</span>
               <span aria-hidden="true">·</span>
@@ -352,12 +343,9 @@ export const MemoryModule: React.FC<MemoryModuleProps> = ({ data, onBack, onSele
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2">
-                <Cloud size={17} className="text-[#461D77]" />
-                <h2 className="text-lg font-black text-slate-800 tracking-tight">
-                  Informes en Nube Firebase
-                </h2>
-              </div>
+              <h2 className="text-lg font-black text-slate-800 tracking-tight">
+                Informes en Nube Firebase
+              </h2>
               <p className="text-xs text-slate-400 mt-0.5 font-medium">
                 Respaldos .json guardados en el servidor central
               </p>
@@ -380,8 +368,7 @@ export const MemoryModule: React.FC<MemoryModuleProps> = ({ data, onBack, onSele
               </p>
             </div>
           ) : cloudReports.length === 0 ? (
-            <div className="py-10 bg-white/90 rounded-3xl border border-slate-200/80 shadow-lg p-6 text-center space-y-2">
-              <Cloud size={26} className="mx-auto text-slate-300" />
+            <div className="py-10 bg-white/90 rounded-3xl border border-slate-200/80 shadow-lg p-6 text-center space-y-1.5">
               <p className="text-sm font-bold text-slate-800">
                 No hay informes .json guardados en Firebase
               </p>
@@ -396,29 +383,24 @@ export const MemoryModule: React.FC<MemoryModuleProps> = ({ data, onBack, onSele
                   key={report.id}
                   className="px-6 py-4 hover:bg-slate-50/80 transition-colors duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 bg-[#461D77]/10 border border-[#461D77]/15 rounded-2xl flex items-center justify-center text-[#461D77] shrink-0">
-                      <CloudDownload size={18} />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-sm font-black text-slate-800 font-mono tabular-nums">
+                        {formatDateToCL(report.date)}
+                      </span>
+                      <span className="text-xs font-mono tabular-nums text-slate-400">
+                        {report.date}
+                      </span>
                     </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-sm font-black text-slate-800 font-mono tabular-nums">
-                          {formatDateToCL(report.date)}
-                        </span>
-                        <span className="text-xs font-mono tabular-nums text-slate-400">
-                          {report.date}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
-                        <span>
-                          Guardado por <strong className="font-bold text-slate-700">{report.updatedBy || 'Sistema'}</strong>
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums">
-                          {new Date(report.updatedAt).toLocaleDateString('es-CL')}{' '}
-                          {new Date(report.updatedAt).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}
-                        </span>
-                      </div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
+                      <span>
+                        Guardado por <strong className="font-bold text-slate-700">{report.updatedBy || 'Sistema'}</strong>
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">
+                        {new Date(report.updatedAt).toLocaleDateString('es-CL')}{' '}
+                        {new Date(report.updatedAt).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}
+                      </span>
                     </div>
                   </div>
 
@@ -466,18 +448,13 @@ export const MemoryModule: React.FC<MemoryModuleProps> = ({ data, onBack, onSele
           </div>
 
           {availableDates.length === 0 ? (
-            <div className="py-10 flex flex-col items-center text-center space-y-2.5 bg-white/90 rounded-3xl border border-slate-200/80 shadow-lg">
-              <div className="w-11 h-11 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-center text-slate-400">
-                <Calendar size={20} />
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-slate-800">
-                  No hay datos en memoria local
-                </p>
-                <p className="text-xs text-slate-400 max-w-xs">
-                  Carga archivos Excel o restaura un informe guardado en la nube.
-                </p>
-              </div>
+            <div className="py-10 flex flex-col items-center text-center space-y-1.5 bg-white/90 rounded-3xl border border-slate-200/80 shadow-lg">
+              <p className="text-sm font-bold text-slate-800">
+                No hay datos en memoria local
+              </p>
+              <p className="text-xs text-slate-400 max-w-xs">
+                Carga archivos Excel o restaura un informe guardado en la nube.
+              </p>
             </div>
           ) : (
             <div className="bg-white/90 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 divide-y divide-slate-100 overflow-hidden">
@@ -510,17 +487,15 @@ export const MemoryModule: React.FC<MemoryModuleProps> = ({ data, onBack, onSele
                         {formatDateToCL(item.date)}
                       </p>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
-                        <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-                          <ClipboardList size={12} className="text-slate-300" />
+                        <span className="font-mono tabular-nums">
                           {item.totalProducts} productos
                         </span>
                         <span aria-hidden="true">·</span>
                         <span
-                          className={`inline-flex items-center gap-1 font-mono tabular-nums ${
+                          className={`font-mono tabular-nums ${
                             item.justificationsCount > 0 ? 'text-emerald-600 font-bold' : 'text-slate-400'
                           }`}
                         >
-                          <MessageSquare size={12} />
                           {item.justificationsCount} justificaciones
                         </span>
                       </div>

@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Mail, X, Copy, Check, ExternalLink, Globe, AlertCircle } from 'lucide-react';
+import { X, Copy, Check, ExternalLink, AlertCircle } from 'lucide-react';
 
 interface GmailBrowserModalProps {
   isOpen: boolean;
@@ -65,18 +65,13 @@ export const GmailBrowserModal: React.FC<GmailBrowserModalProps> = ({
       <div className="bg-white w-full max-w-lg rounded-[1.75rem] shadow-2xl border border-slate-200 overflow-hidden flex flex-col text-left">
         {/* Header */}
         <div className="bg-gradient-to-r from-[#461D77] to-[#7177EC] px-6 py-5 flex justify-between items-center shrink-0 text-white">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center">
-              <Mail size={18} />
-            </div>
-            <div>
-              <h3 id="gmail-browser-modal-title" className="text-base font-black tracking-tight leading-none uppercase">
-                Compartir por Gmail
-              </h3>
-              <p className="text-[11px] text-purple-100 mt-1">
-                Seleccione el navegador para abrir el borrador
-              </p>
-            </div>
+          <div>
+            <h3 id="gmail-browser-modal-title" className="text-base font-black tracking-tight leading-none uppercase">
+              Compartir por Gmail
+            </h3>
+            <p className="text-[11px] text-purple-100 mt-1">
+              Seleccione el navegador para abrir el borrador
+            </p>
           </div>
           <button
             type="button"
@@ -123,10 +118,7 @@ export const GmailBrowserModal: React.FC<GmailBrowserModalProps> = ({
                   }}
                   className="group flex flex-col justify-between p-4 rounded-2xl border-2 border-slate-200 hover:border-[#461D77] bg-white hover:bg-[#F8F5FC] transition-all cursor-pointer text-left"
                 >
-                  <div className="flex items-center justify-between w-full mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-amber-600">
-                      <Globe size={20} />
-                    </div>
+                  <div className="flex items-center justify-end w-full mb-3">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
                       Navegador actual
                     </span>
@@ -145,10 +137,7 @@ export const GmailBrowserModal: React.FC<GmailBrowserModalProps> = ({
                   onClick={handleChromeNonNativeClick}
                   className="group flex flex-col justify-between p-4 rounded-2xl border-2 border-slate-200 hover:border-[#461D77] bg-white hover:bg-[#F8F5FC] transition-all cursor-pointer text-left"
                 >
-                  <div className="flex items-center justify-between w-full mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-amber-600">
-                      <Globe size={20} />
-                    </div>
+                  <div className="flex items-center justify-end w-full mb-3">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">
                       Copiar enlace
                     </span>
@@ -176,10 +165,7 @@ export const GmailBrowserModal: React.FC<GmailBrowserModalProps> = ({
                 }}
                 className="group flex flex-col justify-between p-4 rounded-2xl border-2 border-slate-200 hover:border-[#0078D4] bg-white hover:bg-sky-50/50 transition-all cursor-pointer text-left"
               >
-                <div className="flex items-center justify-between w-full mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/80 flex items-center justify-center text-[#0078D4]">
-                    <Globe size={20} />
-                  </div>
+                <div className="flex items-center justify-end w-full mb-3">
                   <span
                     className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
                       isCurrentEdge

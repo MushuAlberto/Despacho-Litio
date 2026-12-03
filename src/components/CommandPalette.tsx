@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Search,
-  Sparkles,
+  Home,
   Command,
   FileSpreadsheet,
   Clock,
@@ -222,7 +222,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       title: 'Menú Principal / Dashboard SdA',
       subtitle: 'Regresar a la pantalla central de módulos y selección de faena',
       category: 'Herramientas',
-      icon: Sparkles,
+      icon: Home,
       view: 'menu',
       keywords: ['inicio', 'menu', 'dashboard', 'principal', 'home', 'sda']
     },
