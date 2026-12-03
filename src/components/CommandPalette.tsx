@@ -114,6 +114,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       keywords: ['ddd', 'tablero', 'demanda', 'disponibilidad', 'despacho']
     },
     {
+      id: 'proyeccion',
+      title: 'Proyección Despacho (SdA)',
+      subtitle: 'Cuadro interactivo MOP-I y MOP-II con factores, tasa/día y equipos por llegar',
+      category: 'Operaciones Litio',
+      icon: FileSpreadsheet,
+      view: 'proyeccion',
+      badge: 'SdA',
+      keywords: ['proyeccion', 'despacho', 'mop-i', 'mop-ii', 'tasa', 'factores', 'sda']
+    },
+    {
       id: 'informe-novandino',
       title: 'Informe Operativo Novandino',
       subtitle: 'Desglose oficial por producto, faenas, horas y transportistas',

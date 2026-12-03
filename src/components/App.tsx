@@ -23,6 +23,7 @@ import { CumplimientoMQ } from './PQL/CumplimientoMQ';
 import { CumplimientoJorquera } from './PQL/CumplimientoJorquera';
 import { InformeOperativo } from './PQL/InformeOperativo';
 import { ModuloStokes } from './ModuloStokes';
+import { ProyeccionModule } from './ProyeccionModule';
 import { CloudUpload } from 'lucide-react';
 import { cleanNumeric, parseExcelTime, formatHoursToTime, formatDateToCL, downloadBackupJSON, syncBackupToFirebase, normalizeHeader, formatNumberWithDecimals, separateBischofitaByDest, isProductNovandino, isProductSQM, formatCLB } from '../utils/dataProcessor';
 import { NovandinoLogo } from './BrandLogo';
@@ -64,6 +65,7 @@ export type AppView =
   | 'cumplimiento-jorquera'
   | 'informe-operativo'
   | 'stokes'
+  | 'proyeccion'
   | '404';
 
 export const VIEW_TO_PATH: Record<AppView, string> = {
@@ -83,6 +85,7 @@ export const VIEW_TO_PATH: Record<AppView, string> = {
   'cumplimiento-jorquera': '/cumplimiento-jorquera',
   'informe-operativo': '/informe-operativo',
   'stokes': '/stokes',
+  'proyeccion': '/proyeccion',
   '404': '/404'
 };
 
@@ -108,6 +111,7 @@ export const PATH_TO_VIEW: Record<string, AppView> = {
   '/cumplimiento-jorquera': 'cumplimiento-jorquera',
   '/informe-operativo': 'informe-operativo',
   '/stokes': 'stokes',
+  '/proyeccion': 'proyeccion',
   '/404': '404'
 };
 
@@ -128,6 +132,7 @@ const VIEW_TITLES: Record<AppView, string> = {
   'cumplimiento-jorquera': 'Cumplimiento Jorquera · Despacho Litio',
   'informe-operativo': 'Informe Operativo SLIT · Planta Química Litio',
   'stokes': 'Reporte Stokes · Despacho Litio',
+  'proyeccion': 'Proyección Despacho · Despacho Litio',
   '404': 'Ruta No Encontrada (404) · Despacho Litio'
 };
 
@@ -1069,6 +1074,9 @@ const App: React.FC = () => {
         return null;
       }
       return <ModuloStokes currentUser={currentUser} onBack={handleBack} />;
+    }
+    if (view === 'proyeccion') {
+      return <ProyeccionModule onBack={handleBack} />;
     }
 
     if (view === '404') {

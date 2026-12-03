@@ -38,6 +38,7 @@ interface GlobalTopBarProps {
 
 const MODULE_NAMES: Partial<Record<AppView, { title: string; parent?: string; parentLocation?: string }>> = {
   'stokes': { title: 'Reporte Stokes', parent: 'Salar de Atacama', parentLocation: 'Salar de Atacama' },
+  'proyeccion': { title: 'Proyección Despacho', parent: 'Salar de Atacama', parentLocation: 'Salar de Atacama' },
   'cambioTurno': { title: 'Cambio de Turno', parent: 'Salar de Atacama', parentLocation: 'Salar de Atacama' },
   'llegada': { title: 'Llegada de Equipos', parent: 'Salar de Atacama', parentLocation: 'Salar de Atacama' },
   'lce': { title: 'Control LCE', parent: 'Salar de Atacama', parentLocation: 'Salar de Atacama' },

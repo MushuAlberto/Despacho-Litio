@@ -28,13 +28,14 @@ import {
   Factory,
   Warehouse,
   MapPin,
-  Database
+  Database,
+  TrendingUp
 } from 'lucide-react';
 import { NovandinoLogo } from './BrandLogo';
 import { PasswordPrompt } from './PasswordPrompt';
 
 interface MainMenuProps {
-  onSelectView: (view: 'llegada' | 'informe-novandino' | 'informe-sqm' | 'memoria' | 'ddd' | 'galeria' | 'cambioTurno' | 'lce' | 'users' | 'logs' | 'slit' | 'cumplimiento-mq' | 'cumplimiento-jorquera' | 'informe-operativo' | 'stokes') => void;
+  onSelectView: (view: 'llegada' | 'informe-novandino' | 'informe-sqm' | 'memoria' | 'ddd' | 'galeria' | 'cambioTurno' | 'lce' | 'users' | 'logs' | 'slit' | 'cumplimiento-mq' | 'cumplimiento-jorquera' | 'informe-operativo' | 'stokes' | 'proyeccion') => void;
   isJefeTurnoUnlocked: boolean;
   onUnlockJefeTurno: () => void;
   currentUser: any;
@@ -79,10 +80,10 @@ export const MainMenu: React.FC<MainMenuProps> = ({
       fullName: 'SALAR DE ATACAMA',
       subtitle: 'SALAR DE ATACAMA',
       badge: 'OPERACIÓN DE CAMPO',
-      status: currentUser?.role === 'admin' ? '6 MÓDULOS ACTIVOS' : '5 MÓDULOS ACTIVOS',
+      status: currentUser?.role === 'admin' ? '7 MÓDULOS ACTIVOS' : '6 MÓDULOS ACTIVOS',
       description: currentUser?.role === 'admin'
-        ? 'Módulo integral Salar de Atacama. Acceso a Informes de Despacho Novandino y SQM NY, Reporte Stokes (clanfdbsw06), Llegada de Equipos, Análisis Técnico DdD y Galería Operativa.'
-        : 'Módulo integral Salar de Atacama. Acceso a Informes de Despacho Novandino y SQM NY, Llegada de Equipos, Análisis Técnico DdD y Galería Operativa.',
+        ? 'Módulo integral Salar de Atacama. Acceso a Informes de Despacho Novandino y SQM NY, Proyección Despacho, Reporte Stokes (clanfdbsw06), Llegada de Equipos, Análisis Técnico DdD y Galería Operativa.'
+        : 'Módulo integral Salar de Atacama. Acceso a Informes de Despacho Novandino y SQM NY, Proyección Despacho, Llegada de Equipos, Análisis Técnico DdD y Galería Operativa.',
       icon: Building2,
       gradient: 'from-violet-500/10 via-[#461D77]/5 to-[#461D77]/10',
       borderColor: 'border-[#461D77]/30',
@@ -193,7 +194,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
   };
 
   const cardsData: Array<{
-    id: 'llegada' | 'informe-novandino' | 'informe-sqm' | 'memoria' | 'ddd' | 'galeria' | 'cambioTurno' | 'lce' | 'users' | 'logs' | 'slit' | 'stokes';
+    id: 'llegada' | 'informe-novandino' | 'informe-sqm' | 'memoria' | 'ddd' | 'galeria' | 'cambioTurno' | 'lce' | 'users' | 'logs' | 'slit' | 'stokes' | 'proyeccion';
     title: string;
     subtitle: string;
     description: string;
@@ -246,6 +247,20 @@ export const MainMenu: React.FC<MainMenuProps> = ({
       accentColor: '#3FAA88',
       isFeature: true,
       badge: 'LOGÍSTICA IN SITU',
+      status: 'ACTIVO',
+      group: 'supervision' as const
+    },
+    {
+      id: 'proyeccion' as const,
+      title: 'Proyección',
+      subtitle: 'Proyección Despacho',
+      description: 'Gestión interactiva del cuadro de Proyección Despacho (MOP-I, MOP-II y secciones). Edición en tiempo real de productos, destinos, factores y equipos con cálculo automático y exportación Excel/CSV.',
+      icon: TrendingUp,
+      color: 'from-violet-500/10 via-[#7177EC]/5 to-[#461D77]/10 border-[#7177EC]/25',
+      iconBg: 'bg-[#7177EC]/15 text-[#461D77]',
+      accentColor: '#7177EC',
+      isFeature: true,
+      badge: 'PLANIFICACIÓN SDA',
       status: 'ACTIVO',
       group: 'supervision' as const
     },
@@ -610,7 +625,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
                             </span>
                             
                             <span className={`text-[9px] font-black tracking-widest px-3 py-1 rounded-full uppercase ${
-                              card.id === 'informe-novandino' || card.id === 'informe-sqm' || card.id === 'llegada'
+                              card.id === 'informe-novandino' || card.id === 'informe-sqm' || card.id === 'llegada' || card.id === 'proyeccion'
                                 ? 'bg-emerald-500/10 text-emerald-600'
                                 : card.id === 'ddd'
                                 ? 'bg-amber-500/10 text-amber-700'
