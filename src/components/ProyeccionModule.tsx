@@ -183,9 +183,9 @@ const computeRowMetrics = (row: ProyeccionRow) => {
   const factorReal = Number(row.factorReal) || 0;
 
   const tasaDia = Math.round(eqProg * factorTasa);
-  const tonRealDia = eqReal * factorReal;
+  const tonRealDia = Math.round(eqReal * factorReal);
   const eqXLlegar = eqProg - eqReal;
-  const porDespachar = eqXLlegar * factorTasa;
+  const porDespachar = Math.round(eqXLlegar * factorTasa);
 
   return { tasaDia, tonRealDia, eqXLlegar, porDespachar };
 };
@@ -405,7 +405,6 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
       'Producto',
       'Destino',
       'Factor Tasa (T/Eq)',
-      'Factor Real (T/Eq)',
       'Tasa/Día (Ton)',
       'Eq. Programados',
       'Ton Real/Día',
@@ -422,12 +421,11 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
           row.producto,
           row.destino,
           row.factorTasa,
-          row.factorReal,
           Math.round(m.tasaDia),
           row.eqProg,
-          m.tonRealDia.toFixed(1),
+          Math.round(m.tonRealDia),
           row.eqReal,
-          m.porDespachar.toFixed(1),
+          Math.round(m.porDespachar),
           m.eqXLlegar,
         ].map(escapeCSV).join(';'));
       });
@@ -437,12 +435,11 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
         '',
         '',
         '',
-        '',
         Math.round(sub.tasaDia),
         sub.eqProg,
-        sub.tonRealDia.toFixed(1),
+        Math.round(sub.tonRealDia),
         sub.eqReal,
-        sub.porDespachar.toFixed(1),
+        Math.round(sub.porDespachar),
         sub.eqXLlegar,
       ].map(escapeCSV).join(';'));
     });
@@ -452,12 +449,11 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
       '',
       '',
       '',
-      '',
       Math.round(grandTotals.tasaDia),
       grandTotals.eqProg,
-      grandTotals.tonRealDia.toFixed(1),
+      Math.round(grandTotals.tonRealDia),
       grandTotals.eqReal,
-      grandTotals.porDespachar.toFixed(1),
+      Math.round(grandTotals.porDespachar),
       grandTotals.eqXLlegar,
     ].map(escapeCSV).join(';'));
 
@@ -483,7 +479,6 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
         'Producto',
         'Destino',
         'Factor Tasa',
-        'Factor Real',
         'Tasa/Día',
         'Eq. Programados',
         'Ton Real/Día',
@@ -501,12 +496,11 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
           row.producto,
           row.destino,
           row.factorTasa,
-          row.factorReal,
           Math.round(m.tasaDia),
           row.eqProg,
-          Number(m.tonRealDia.toFixed(1)),
+          Math.round(m.tonRealDia),
           row.eqReal,
-          Number(m.porDespachar.toFixed(1)),
+          Math.round(m.porDespachar),
           m.eqXLlegar,
         ]);
       });
@@ -516,12 +510,11 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
         '',
         '',
         '',
-        '',
         Math.round(sub.tasaDia),
         sub.eqProg,
-        Number(sub.tonRealDia.toFixed(1)),
+        Math.round(sub.tonRealDia),
         sub.eqReal,
-        Number(sub.porDespachar.toFixed(1)),
+        Math.round(sub.porDespachar),
         sub.eqXLlegar,
       ]);
     });
@@ -531,12 +524,11 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
       '',
       '',
       '',
-      '',
       Math.round(grandTotals.tasaDia),
       grandTotals.eqProg,
-      Number(grandTotals.tonRealDia.toFixed(1)),
+      Math.round(grandTotals.tonRealDia),
       grandTotals.eqReal,
-      Number(grandTotals.porDespachar.toFixed(1)),
+      Math.round(grandTotals.porDespachar),
       grandTotals.eqXLlegar,
     ]);
 
@@ -546,7 +538,6 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
       { wch: 14 },
       { wch: 16 },
       { wch: 18 },
-      { wch: 12 },
       { wch: 12 },
       { wch: 13 },
       { wch: 15 },
@@ -571,14 +562,14 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
       sec.rows.forEach(row => {
         const m = computeRowMetrics(row);
         lines.push(
-          `• ${row.producto} (${row.destino}): Prog ${row.eqProg} EQ (${formatNumberWithDecimals(m.tasaDia, 0)} t) | Real ${row.eqReal} EQ (${formatNumberWithDecimals(m.tonRealDia, 1)} t) | Faltan ${m.eqXLlegar} EQ (${formatNumberWithDecimals(m.porDespachar, 1)} t)`
+          `• ${row.producto} (${row.destino}): Prog ${row.eqProg} EQ (${formatNumberWithDecimals(m.tasaDia, 0)} t) | Real ${row.eqReal} EQ (${formatNumberWithDecimals(m.tonRealDia, 0)} t) | Faltan ${m.eqXLlegar} EQ (${formatNumberWithDecimals(m.porDespachar, 0)} t)`
         );
       });
     });
 
     lines.push('\n----------------------------------------');
     lines.push(
-      `TOTAL GENERAL: Prog ${grandTotals.eqProg} EQ (${formatNumberWithDecimals(grandTotals.tasaDia, 0)} t) | Real ${grandTotals.eqReal} EQ (${formatNumberWithDecimals(grandTotals.tonRealDia, 1)} t) | Eq x Llegar: ${grandTotals.eqXLlegar} EQ | Por Despachar: ${formatNumberWithDecimals(grandTotals.porDespachar, 1)} t`
+      `TOTAL GENERAL: Prog ${grandTotals.eqProg} EQ (${formatNumberWithDecimals(grandTotals.tasaDia, 0)} t) | Real ${grandTotals.eqReal} EQ (${formatNumberWithDecimals(grandTotals.tonRealDia, 0)} t) | Eq x Llegar: ${grandTotals.eqXLlegar} EQ | Por Despachar: ${formatNumberWithDecimals(grandTotals.porDespachar, 0)} t`
     );
 
     try {
@@ -635,9 +626,10 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
   // Direct Gmail compose URL and metadata matching operational reports
   const gmailComposeData = useMemo(() => {
     const subject = `${state.title} - ${state.turno} - ${state.fecha}`;
-    const to = 'tomislav.cvitanic@novandino.com, carlo.castellaro@novandino.com';
+    const to =
+      'MaquinariaOperacionesPlanta@novandino.com, LaboratorioPropiedadesFisicasSalar@novandino.com, procesosplantassecas@novandino.com, ProgramacionMaquinariaSalar@sqm.com, Srecursoskcl@excon.cl, Srecursosop@excon.cl';
     const cc =
-      'Despacho.Salar@sqm.com, carlos.diaz@novandino.com, carlos.mardones.luna@novandino.com, tamara.cabrera@novandino.com, hugo.morgado@novandino.com, Servicio.Transporte.Litio@sqm.com, CoordinacionTerrestreLitio@novandino.com, jaime.ardiles@novandino.com';
+      'psepulveda@excon.cl, Despacho.Salar@sqm.com, bcastillo@excon.cl, Garitas.Salar@sqm.com, edgardo.meza@novandino.com, SupervisoresSecadoSLI@novandino.com, jsilva@excon.cl, hugo.morgado@novandino.com, JefeTurnoSopCompactado@novandino.com, SupTransporteCS@sqm.com, franco.nunez@novandino.com, jsilvao@excon.cl, henry.cisternas@novandino.com, Servicio.Transporte.Litio@sqm.com, rsanchez@excon.cl, jhenriquez@excon.cl, tomislav.cvitanic@novandino.com, claudio.siniga@novandino.com';
 
     const body =
       `Estimados, buen día.\n\n` +
@@ -647,9 +639,9 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
       `Resumen Total General:\n` +
       `• Tasa/Día Total: ${formatNumberWithDecimals(grandTotals.tasaDia, 0)} Ton\n` +
       `• Eq. Programados: ${grandTotals.eqProg} EQ\n` +
-      `• Ton Real/Día: ${formatNumberWithDecimals(grandTotals.tonRealDia, 1)} Ton\n` +
+      `• Ton Real/Día: ${formatNumberWithDecimals(grandTotals.tonRealDia, 0)} Ton\n` +
       `• Eq. Real/Día: ${grandTotals.eqReal} EQ\n` +
-      `• Por Despachar: ${formatNumberWithDecimals(grandTotals.porDespachar, 1)} Ton\n` +
+      `• Por Despachar: ${formatNumberWithDecimals(grandTotals.porDespachar, 0)} Ton\n` +
       `• Eq x Llegar: ${grandTotals.eqXLlegar} EQ\n\n` +
       `Atentamente,`;
 
@@ -804,7 +796,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
           </div>
 
           {/* Executive KPI Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 bg-white">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 bg-white">
             <div className="p-4 space-y-1">
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Tasa/Día Total
@@ -828,7 +820,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                 Ton Real/Día
               </p>
               <p className="text-2xl font-black text-[#15803D] tabular-nums">
-                {formatNumberWithDecimals(grandTotals.tonRealDia, 1)} <span className="text-xs font-bold text-slate-400">Ton</span>
+                {formatNumberWithDecimals(grandTotals.tonRealDia, 0)} <span className="text-xs font-bold text-slate-400">Ton</span>
               </p>
             </div>
 
@@ -846,17 +838,25 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                 Por Despachar
               </p>
               <p className="text-2xl font-black text-amber-700 tabular-nums">
-                {formatNumberWithDecimals(grandTotals.porDespachar, 1)} <span className="text-xs font-bold text-slate-400">Ton</span>
+                {formatNumberWithDecimals(grandTotals.porDespachar, 0)} <span className="text-xs font-bold text-slate-400">Ton</span>
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                <span>Eq x Llegar</span>
-                <span className="text-[#461D77] font-black">{globalCompliancePct.toFixed(1)}%</span>
-              </div>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Eq x Llegar
+              </p>
               <p className="text-2xl font-black text-slate-800 tabular-nums">
                 {grandTotals.eqXLlegar} <span className="text-xs font-bold text-slate-400">EQ</span>
+              </p>
+            </div>
+
+            <div className="p-4 space-y-1">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Cumplimiento
+              </p>
+              <p className="text-2xl font-black text-[#461D77] tabular-nums">
+                {globalCompliancePct.toFixed(1)}<span className="text-xs font-bold text-slate-400">%</span>
               </p>
             </div>
           </div>
@@ -909,7 +909,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                       />
                     )}
                     <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#461D77]/10 text-[#461D77] tabular-nums">
-                      {section.rows.length} {section.rows.length === 1 ? 'producto' : 'productos'} &bull; {sectionPct.toFixed(1)}%
+                      {section.rows.length} {section.rows.length === 1 ? 'producto' : 'productos'} &bull; Avance {sectionPct.toFixed(1)}%
                     </span>
                   </div>
 
@@ -943,14 +943,13 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                   <table className="w-full text-left border-collapse min-w-[1080px]">
                     <thead>
                       <tr className="bg-slate-100/80 border-b border-slate-200 text-xs font-black uppercase tracking-wider text-slate-600">
-                        <th className="py-3.5 px-4 w-[15%]">Producto</th>
-                        <th className="py-3.5 px-4 w-[15%]">Destino</th>
-                        <th className="py-3.5 px-2.5 text-center w-[9%]" title="Factor Ton/Eq usado para Tasa/Día y Por Despachar">
-                          F. Tasa (T/Eq)
-                        </th>
-                        <th className="py-3.5 px-2.5 text-center w-[9%]" title="Factor Ton/Eq usado para Ton Real/Día">
-                          F. Real (T/Eq)
-                        </th>
+                        <th className={`py-3.5 px-4 ${isCapturingPNG ? 'w-[21%]' : 'w-[16%]'}`}>Producto</th>
+                        <th className={`py-3.5 px-4 ${isCapturingPNG ? 'w-[20%]' : 'w-[16%]'}`}>Destino</th>
+                        {!isCapturingPNG && (
+                          <th className="py-3.5 px-2.5 text-center w-[9%]" title="Factor Ton/Eq usado para Tasa/Día y Por Despachar">
+                            F. Tasa (T/Eq)
+                          </th>
+                        )}
                         <th className="py-3.5 px-3 text-right w-[10%]">Tasa/Día</th>
                         <th className="py-3.5 px-3 text-right w-[10%]">Eq. Prog.</th>
                         <th className="py-3.5 px-3 text-right w-[10%]">Ton Real/Día</th>
@@ -965,7 +964,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                     <tbody className="divide-y divide-slate-100 text-[15px]">
                       {section.rows.length === 0 ? (
                         <tr>
-                          <td colSpan={11} className="py-8 text-center text-slate-400 font-medium text-sm">
+                          <td colSpan={isCapturingPNG ? 8 : 10} className="py-8 text-center text-slate-400 font-medium text-sm">
                             No hay filas en esta sección. Haz clic en <strong>+ Agregar fila</strong> para añadir un producto.
                           </td>
                         </tr>
@@ -1016,12 +1015,8 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                               </td>
 
                               {/* Factor Tasa */}
-                              <td className="py-2.5 px-2">
-                                {isCapturingPNG ? (
-                                  <span className="block text-center px-1.5 py-1.5 text-sm font-bold text-slate-700 tabular-nums">
-                                    {row.factorTasa}
-                                  </span>
-                                ) : (
+                              {!isCapturingPNG && (
+                                <td className="py-2.5 px-2">
                                   <input
                                     type="number"
                                     step="0.1"
@@ -1032,28 +1027,8 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                                     }
                                     className="w-full text-center bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/80 focus:border-[#461D77] rounded-lg px-1.5 py-1.5 text-sm font-bold text-slate-700 tabular-nums outline-none transition-colors"
                                   />
-                                )}
-                              </td>
-
-                              {/* Factor Real */}
-                              <td className="py-2.5 px-2">
-                                {isCapturingPNG ? (
-                                  <span className="block text-center px-1.5 py-1.5 text-sm font-bold text-slate-700 tabular-nums">
-                                    {row.factorReal}
-                                  </span>
-                                ) : (
-                                  <input
-                                    type="number"
-                                    step="0.1"
-                                    min="0"
-                                    value={row.factorReal}
-                                    onChange={(e) =>
-                                      handleUpdateRow(section.id, row.id, 'factorReal', e.target.value)
-                                    }
-                                    className="w-full text-center bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/80 focus:border-[#461D77] rounded-lg px-1.5 py-1.5 text-sm font-bold text-slate-700 tabular-nums outline-none transition-colors"
-                                  />
-                                )}
-                              </td>
+                                </td>
+                              )}
 
                               {/* Tasa/Día (Calculated) */}
                               <td className="py-3 px-3 text-right text-base font-extrabold text-slate-800 tabular-nums">
@@ -1082,7 +1057,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
 
                               {/* Ton Real/Día (Calculated) */}
                               <td className="py-3 px-3 text-right text-base font-extrabold text-emerald-700 tabular-nums">
-                                {formatNumberWithDecimals(m.tonRealDia, 1)}
+                                {formatNumberWithDecimals(m.tonRealDia, 0)}
                               </td>
 
                               {/* Eq. Real/Día (Editable) */}
@@ -1107,7 +1082,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
 
                               {/* Por Despachar (Calculated) */}
                               <td className="py-3 px-3 text-right text-base font-extrabold text-amber-700 tabular-nums">
-                                {formatNumberWithDecimals(m.porDespachar, 1)}
+                                {formatNumberWithDecimals(m.porDespachar, 0)}
                               </td>
 
                               {/* Eq x Llegar (Calculated) */}
@@ -1145,7 +1120,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                     </tbody>
                     <tfoot>
                       <tr className="bg-slate-100/90 border-t-2 border-slate-200 text-base font-black text-slate-800">
-                        <td colSpan={4} className="py-3.5 px-4 uppercase tracking-wider text-sm text-[#461D77]">
+                        <td colSpan={isCapturingPNG ? 2 : 3} className="py-3.5 px-4 uppercase tracking-wider text-sm text-[#461D77]">
                           Total {section.name}
                         </td>
                         <td className="py-3.5 px-3 text-right tabular-nums">
@@ -1155,13 +1130,13 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                           {sectionTotals.eqProg}
                         </td>
                         <td className="py-3.5 px-3 text-right tabular-nums text-emerald-700">
-                          {formatNumberWithDecimals(sectionTotals.tonRealDia, 1)}
+                          {formatNumberWithDecimals(sectionTotals.tonRealDia, 0)}
                         </td>
                         <td className="py-3.5 px-3 text-right tabular-nums text-emerald-700">
                           {sectionTotals.eqReal}
                         </td>
                         <td className="py-3.5 px-3 text-right tabular-nums text-amber-700">
-                          {formatNumberWithDecimals(sectionTotals.porDespachar, 1)}
+                          {formatNumberWithDecimals(sectionTotals.porDespachar, 0)}
                         </td>
                         <td className="py-3.5 px-3 text-right tabular-nums">
                           {sectionTotals.eqXLlegar}
@@ -1181,7 +1156,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
             <table className="w-full text-left border-collapse min-w-[1080px]">
               <tbody>
                 <tr className="text-lg font-black">
-                  <td className="py-4 px-5 w-[48%] uppercase tracking-widest text-base sm:text-lg">
+                  <td className="py-4 px-5 w-[41%] uppercase tracking-widest text-base sm:text-lg">
                     TOTAL GENERAL PROYECCIÓN
                   </td>
                   <td className="py-4 px-3 text-right w-[10%] tabular-nums">
@@ -1194,7 +1169,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                   </td>
                   <td className="py-4 px-3 text-right w-[10%] tabular-nums text-emerald-300">
                     <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Ton Real</span>
-                    {formatNumberWithDecimals(grandTotals.tonRealDia, 1)}
+                    {formatNumberWithDecimals(grandTotals.tonRealDia, 0)}
                   </td>
                   <td className="py-4 px-3 text-right w-[10%] tabular-nums text-emerald-300">
                     <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Eq. Real</span>
@@ -1202,7 +1177,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                   </td>
                   <td className="py-4 px-3 text-right w-[10%] tabular-nums text-amber-300">
                     <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Por Despachar</span>
-                    {formatNumberWithDecimals(grandTotals.porDespachar, 1)}
+                    {formatNumberWithDecimals(grandTotals.porDespachar, 0)}
                   </td>
                   <td className="py-4 px-3 text-right w-[9%] tabular-nums">
                     <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Eq x Llegar</span>
