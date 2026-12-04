@@ -10,6 +10,8 @@ import {
 } from 'recharts';
 import { normalizeCompanyName, formatDateToCL } from '../utils/dataProcessor';
 import { NovandinoLogo } from './BrandLogo';
+import { GmailSendButton } from './GmailSendButton';
+import { GmailBrowserModal } from './GmailBrowserModal';
 import { logActivity, SystemUser } from '../services/firebase';
 
 // Declaraciones para librerías cargadas vía script en index.html
@@ -198,6 +200,7 @@ export const LlegadaEquipos: React.FC<LlegadaEquiposProps> = ({ currentUser, onB
   const [selectedCompany, setSelectedCompany] = useState<string>('');
   const [selectedDestinations, setSelectedDestinations] = useState<string[]>([]);
   const [hourRange, setHourRange] = useState<[number, number]>([0, 23]);
+  const [isGmailModalOpen, setIsGmailModalOpen] = useState(false);
 
   // Handle setting initial date and company on mount if data already exists
   useEffect(() => {
@@ -465,6 +468,35 @@ export const LlegadaEquipos: React.FC<LlegadaEquiposProps> = ({ currentUser, onB
       .sort((a, b) => a.hora - b.hora);
   }, [filteredData, selectedDestinations]);
 
+  const gmailComposeData = useMemo(() => {
+    if (!selectedDate) return { url: '', subject: '', to: '', cc: '' };
+    const formattedDate = formatDateToCL(selectedDate);
+    const subject = `REPORTE LLEGADA DE EQUIPOS - JORNADA ${formattedDate}`;
+    const to = 'SupTransporteCS@sqm.com, Servicio.Transporte.Litio@sqm.com, tomislav.cvitanic@novandino.com';
+    const cc = '';
+
+    const dayData = data.filter(d => d.fecha === selectedDate);
+    const totalEquipos = dayData.length;
+    const companyLines = companies
+      .map(comp => {
+        const count = dayData.filter(d => d.empresa === comp).length;
+        return `• ${comp}: ${count} EQ`;
+      })
+      .join('\n');
+
+    const body =
+      `Estimados, buen día.\n\n` +
+      `Junto con saludar, comparto con ustedes los Reportes de Llegada de Equipos correspondientes a la jornada ${formattedDate}.\n\n` +
+      `Adjunto encontrarán los informes en PDF de todas las empresas transportistas (${companies.join(', ')}), incluyendo el gráfico de frecuencia horaria y la tabla de control operativo por destino.\n\n` +
+      `Resumen General por Empresa (Total Jornada: ${totalEquipos} EQ):\n` +
+      `${companyLines || '• Sin registros en la jornada'}\n\n` +
+      `Atentamente,`;
+
+    const ccParam = cc ? `&cc=${encodeURIComponent(cc)}` : '';
+    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}${ccParam}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return { url, subject, to, cc };
+  }, [selectedDate, data, companies]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#FAF8F5] via-[#ECEAF0] to-[#E5E5ED] flex flex-col font-sans text-slate-800">
       <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-6 py-4 flex items-center justify-between sticky top-0 z-40 no-print shadow-sm">
@@ -700,7 +732,7 @@ export const LlegadaEquipos: React.FC<LlegadaEquiposProps> = ({ currentUser, onB
               </div>
             </div>
 
-            <div className="no-print pt-2" data-html2canvas-ignore="true">
+            <div className="no-print pt-2 grid grid-cols-1 md:grid-cols-2 gap-3" data-html2canvas-ignore="true">
               <button
                 onClick={handleExportPDF}
                 disabled={exportingPDF}
@@ -718,10 +750,26 @@ export const LlegadaEquipos: React.FC<LlegadaEquiposProps> = ({ currentUser, onB
                   </>
                 )}
               </button>
+
+              <GmailSendButton
+                onClick={() => setIsGmailModalOpen(true)}
+                autoreset={1800}
+                disabled={!selectedDate || companies.length === 0}
+                className="!py-4 !rounded-2xl shadow-sm"
+              />
             </div>
           </div>
         )}
       </main>
+
+      <GmailBrowserModal
+        isOpen={isGmailModalOpen}
+        onClose={() => setIsGmailModalOpen(false)}
+        gmailUrl={gmailComposeData.url}
+        subject={gmailComposeData.subject}
+        to={gmailComposeData.to}
+        cc={gmailComposeData.cc}
+      />
 
       <footer className="bg-white/80 backdrop-blur-md border-t border-slate-200/80 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 no-print">
         <div>

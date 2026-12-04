@@ -95,10 +95,12 @@ export const GmailBrowserModal: React.FC<GmailBrowserModalProps> = ({
               <span className="font-bold uppercase tracking-wider text-[10px] text-slate-400 shrink-0">Para:</span>
               <span className="text-slate-600 truncate">{to}</span>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-bold uppercase tracking-wider text-[10px] text-slate-400 shrink-0">CC:</span>
-              <span className="text-slate-500 truncate">{cc}</span>
-            </div>
+            {cc && (
+              <div className="flex items-baseline gap-2">
+                <span className="font-bold uppercase tracking-wider text-[10px] text-slate-400 shrink-0">CC:</span>
+                <span className="text-slate-500 truncate">{cc}</span>
+              </div>
+            )}
           </div>
 
           <div className="space-y-2.5">
