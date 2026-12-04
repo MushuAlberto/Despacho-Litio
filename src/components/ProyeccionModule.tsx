@@ -643,6 +643,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
       `• Eq. Real/Día: ${grandTotals.eqReal} EQ\n` +
       `• Por Despachar: ${formatNumberWithDecimals(grandTotals.porDespachar, 0)} Ton\n` +
       `• Eq x Llegar: ${grandTotals.eqXLlegar} EQ\n\n` +
+      `Como siempre agradeceré contar con cargador y operador en cada punto de carguío, según sea solicitud de supervisor de despacho. Proyección puede sufrir modificaciones luego de reunión de inicio en terreno.\n\n` +
       `Atentamente,`;
 
     const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&cc=${encodeURIComponent(cc)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
