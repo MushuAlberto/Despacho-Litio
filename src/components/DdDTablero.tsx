@@ -5,6 +5,8 @@ import {
     ResponsiveContainer, LineChart, Line, Legend, ReferenceLine, ComposedChart, Area, Cell, AreaChart, LabelList
 } from 'recharts';
 import { formatHoursToTime, formatDateToCL } from '../utils/dataProcessor';
+import { GmailSendButton } from './GmailSendButton';
+import { GmailBrowserModal } from './GmailBrowserModal';
 
 declare const html2canvas: any;
 
@@ -100,6 +102,7 @@ const SegmentChart: React.FC<{ title: string; data: any[]; color: string }> = Re
 
 export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selectedDate }) => {
     const [isExportingImage, setIsExportingImage] = useState(false);
+    const [isGmailModalOpen, setIsGmailModalOpen] = useState(false);
 
     // 1. Filtrar datos del día seleccionado para la tabla
     const dayData = useMemo(() => data.filter(r => r.Fecha === selectedDate), [data, selectedDate]);
@@ -240,7 +243,11 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
                 dataUrl = canvas.toDataURL('image/png');
             } else {
                 const { toPng } = await import('html-to-image');
-                dataUrl = await toPng(element, { pixelRatio: 2, cacheBust: true });
+                dataUrl = await toPng(element, {
+                    pixelRatio: 2,
+                    cacheBust: true,
+                    filter: (node) => !(node instanceof HTMLElement && node.dataset?.html2canvasIgnore === 'true')
+                });
             }
 
             const link = document.createElement('a');
@@ -270,6 +277,23 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
         }
     };
 
+    const gmailComposeData = useMemo(() => {
+        if (!selectedDate) return { url: '', subject: '', to: '', cc: '' };
+        const formattedDate = formatDateToCL(selectedDate);
+        const subject = `TABLERO DdD - DIÁLOGO DE DESEMPEÑO LITIO - JORNADA ${formattedDate}`;
+        const to = 'tomislav.cvitanic@novandino.com, raul.barraza.escobar@novandino.com, mauricio.toledo@novandino.com';
+        const cc = 'diego.carvajal.garcia@novandino.com, catalina.parra@novandino.com, marcelo.arevalo@novandino.com, cristian.anton@novandino.com';
+
+        const body =
+            `Estimados, buen día.\n\n` +
+            `Junto con saludar, comparto con ustedes el Tablero de Diálogo de Desempeño (DdD) correspondiente a la jornada ${formattedDate}.\n\n` +
+            `[Pegar Imagen PNG del Tablero DdD Aquí (Ctrl+V)]\n\n` +
+            `Atentamente,`;
+
+        const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&cc=${encodeURIComponent(cc)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return { url, subject, to, cc };
+    }, [selectedDate]);
+
     return (
         <div className="min-h-screen bg-calido p-4 md:p-8 pb-32 animate-in fade-in duration-700">
             <div className="max-w-[1700px] mx-auto space-y-8" id="ddd-dashboard-capture">
@@ -290,7 +314,7 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
                         </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-4 relative z-10">
+                    <div className="flex flex-col sm:flex-row items-center gap-4 relative z-10">
                         <div className="bg-slate-800/60 backdrop-blur-xl p-4 px-8 rounded-[2.5rem] border border-slate-700/50 flex flex-col sm:flex-row items-center gap-6 shadow-2xl">
                             <div className="text-right border-r border-white/10 pr-6 hidden sm:block">
                                 <p className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] mb-1">Jornada Reportada</p>
@@ -314,6 +338,15 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
                                     <Loader2 size={18} className="absolute animate-spin text-[#461D77]" />
                                 )}
                             </button>
+                        </div>
+
+                        <div data-html2canvas-ignore="true" className="shrink-0">
+                            <GmailSendButton
+                                onClick={() => setIsGmailModalOpen(true)}
+                                autoreset={1800}
+                                disabled={!selectedDate}
+                                className="!w-auto !rounded-2xl !px-5 !py-3.5 shadow-lg"
+                            />
                         </div>
                     </div>
                 </div>
@@ -601,6 +634,15 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
                     </div>
                 </div>
             </div>
+
+            <GmailBrowserModal
+                isOpen={isGmailModalOpen}
+                onClose={() => setIsGmailModalOpen(false)}
+                gmailUrl={gmailComposeData.url}
+                subject={gmailComposeData.subject}
+                to={gmailComposeData.to}
+                cc={gmailComposeData.cc}
+            />
         </div>
     );
 });
