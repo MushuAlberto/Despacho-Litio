@@ -286,7 +286,7 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
 
         const body =
             `Estimados, buen día.\n\n` +
-            `Junto con saludar, comparto con ustedes el Tablero de Diálogo de Desempeño (DdD) correspondiente a la jornada ${formattedDate}.\n\n` +
+            `Junto con saludar, comparto con ustedes el Tablero de Diálogo de Desempeño (DdD) correspondiente a la jornada ${formattedDate}, con el objetivo de que cuenten con la visibilidad necesaria sobre el comportamiento de los procesos de despacho para su análisis técnico.\n\n` +
             `[Pegar Imagen PNG del Tablero DdD Aquí (Ctrl+V)]\n\n` +
             `Atentamente,`;
 
