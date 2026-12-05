@@ -651,10 +651,10 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
   }, [state.title, state.turno, state.fecha, grandTotals]);
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-[#FAF8F5] via-[#ECEAF0] to-[#E5E5ED] pb-16">
-      <div className="max-w-[102rem] mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <div className="min-h-screen w-full bg-gradient-to-br from-[#FAF8F5] via-[#ECEAF0] to-[#E5E5ED] pb-16 print:bg-white print:pb-0">
+      <div className="max-w-[102rem] mx-auto px-4 sm:px-6 pt-6 space-y-6 print:max-w-none print:px-2 print:pt-0 print:space-y-4">
         {/* Top Navigation & Utility Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl px-5 py-4 shadow-xs">
+        <div className="no-print flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl px-5 py-4 shadow-xs">
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -729,19 +729,19 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
         {/* High-Resolution Capture Wrapper */}
         <div
           id="proyeccion-capture-area"
-          className={isCapturingPNG ? 'space-y-6 p-4 bg-[#FAF8F5] min-w-[1140px]' : 'space-y-6'}
+          className={isCapturingPNG ? 'space-y-6 p-4 bg-[#FAF8F5] min-w-[1180px]' : 'space-y-6 print:space-y-4'}
         >
         {/* Editable Report Header + KPI Summary */}
-        <section className="bg-white rounded-[2rem] border border-slate-200/80 shadow-sm overflow-hidden">
-          <div className="bg-gradient-to-r from-[#461D77] via-[#592A91] to-[#7177EC] px-6 py-6 text-white">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <section className="bg-white rounded-[2rem] border border-slate-200/80 shadow-sm overflow-hidden print:rounded-2xl print:shadow-none">
+          <div className="bg-gradient-to-r from-[#461D77] via-[#592A91] to-[#7177EC] px-6 py-6 text-white print:px-5 print:py-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 print:!flex print:!flex-row print:items-center">
               <div className="space-y-2 flex-1 min-w-0">
-                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-purple-200">
+                <p className="text-xs sm:text-sm font-black uppercase tracking-[0.2em] text-purple-200">
                   Planificación Diaria de Despacho · Salar de Atacama
                 </p>
                 <div className="max-w-2xl">
                   {isCapturingPNG ? (
-                    <h1 className="text-2xl sm:text-3xl font-black tracking-tight uppercase text-white py-1">
+                    <h1 className="text-3xl sm:text-4xl font-black tracking-tight uppercase text-white py-1">
                       {state.title}
                     </h1>
                   ) : (
@@ -750,7 +750,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                       value={state.title}
                       onChange={(e) => setState(prev => ({ ...prev, title: e.target.value }))}
                       aria-label="Título del reporte"
-                      className="w-full bg-white/10 hover:bg-white/15 focus:bg-white/20 border border-white/15 focus:border-white/50 rounded-xl px-3.5 py-2 text-2xl sm:text-3xl font-black tracking-tight uppercase text-white placeholder-white/50 outline-none transition-colors"
+                      className="w-full bg-white/10 hover:bg-white/15 focus:bg-white/20 border border-white/15 focus:border-white/50 rounded-xl px-3.5 py-2 text-3xl sm:text-4xl font-black tracking-tight uppercase text-white placeholder-white/50 outline-none transition-colors print:bg-transparent print:border-transparent print:px-0"
                     />
                   )}
                 </div>
@@ -759,28 +759,28 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 {/* Logo Novandino before Turno & Fecha cards */}
                 <div className="bg-white/95 rounded-xl px-3.5 py-2 flex items-center justify-center shadow-sm">
-                  <NovandinoLogo className="h-9 w-auto" variant="small" />
+                  <NovandinoLogo className="h-10 w-auto" variant="small" />
                 </div>
 
                 <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 flex flex-col">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-purple-200">Turno</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-purple-200">Turno</span>
                   {isCapturingPNG ? (
-                    <span className="text-base font-black text-white">{state.turno}</span>
+                    <span className="text-lg sm:text-xl font-black text-white">{state.turno}</span>
                   ) : (
                     <input
                       type="text"
                       value={state.turno}
                       onChange={(e) => setState(prev => ({ ...prev, turno: e.target.value }))}
                       aria-label="Turno"
-                      className="w-28 bg-transparent text-base font-black text-white outline-none border-b border-transparent focus:border-white/60"
+                      className="w-32 bg-transparent text-lg sm:text-xl font-black text-white outline-none border-b border-transparent focus:border-white/60"
                     />
                   )}
                 </div>
 
                 <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 flex flex-col">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-purple-200">Fecha</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-purple-200">Fecha</span>
                   {isCapturingPNG ? (
-                    <span className="text-base font-black text-white tabular-nums">{state.fecha}</span>
+                    <span className="text-lg sm:text-xl font-black text-white tabular-nums">{state.fecha}</span>
                   ) : (
                     <input
                       type="text"
@@ -788,7 +788,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                       onChange={(e) => setState(prev => ({ ...prev, fecha: e.target.value }))}
                       aria-label="Fecha"
                       placeholder="DD-MM-AAAA"
-                      className="w-28 bg-transparent text-base font-black text-white outline-none border-b border-transparent focus:border-white/60 tabular-nums"
+                      className="w-32 bg-transparent text-lg sm:text-xl font-black text-white outline-none border-b border-transparent focus:border-white/60 tabular-nums"
                     />
                   )}
                 </div>
@@ -797,67 +797,67 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
           </div>
 
           {/* Executive KPI Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 bg-white">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 bg-white print:!grid print:!grid-cols-7">
             <div className="p-4 space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-600">
                 Tasa/Día Total
               </p>
-              <p className="text-2xl font-black text-slate-800 tabular-nums">
-                {formatNumberWithDecimals(grandTotals.tasaDia, 0)} <span className="text-xs font-bold text-slate-400">Ton</span>
+              <p className="text-2xl sm:text-3xl font-black text-slate-800 tabular-nums">
+                {formatNumberWithDecimals(grandTotals.tasaDia, 0)} <span className="text-sm font-bold text-slate-400">Ton</span>
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-600">
                 Eq. Programados
               </p>
-              <p className="text-2xl font-black text-[#461D77] tabular-nums">
-                {grandTotals.eqProg} <span className="text-xs font-bold text-slate-400">EQ</span>
+              <p className="text-2xl sm:text-3xl font-black text-[#461D77] tabular-nums">
+                {grandTotals.eqProg} <span className="text-sm font-bold text-slate-400">EQ</span>
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-600">
                 Ton Real/Día
               </p>
-              <p className="text-2xl font-black text-[#15803D] tabular-nums">
-                {formatNumberWithDecimals(grandTotals.tonRealDia, 0)} <span className="text-xs font-bold text-slate-400">Ton</span>
+              <p className="text-2xl sm:text-3xl font-black text-[#15803D] tabular-nums">
+                {formatNumberWithDecimals(grandTotals.tonRealDia, 0)} <span className="text-sm font-bold text-slate-400">Ton</span>
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-600">
                 Eq. Real/Día
               </p>
-              <p className="text-2xl font-black text-[#15803D] tabular-nums">
-                {grandTotals.eqReal} <span className="text-xs font-bold text-slate-400">EQ</span>
+              <p className="text-2xl sm:text-3xl font-black text-[#15803D] tabular-nums">
+                {grandTotals.eqReal} <span className="text-sm font-bold text-slate-400">EQ</span>
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-600">
                 Por Despachar
               </p>
-              <p className="text-2xl font-black text-amber-700 tabular-nums">
-                {formatNumberWithDecimals(grandTotals.porDespachar, 0)} <span className="text-xs font-bold text-slate-400">Ton</span>
+              <p className="text-2xl sm:text-3xl font-black text-amber-700 tabular-nums">
+                {formatNumberWithDecimals(grandTotals.porDespachar, 0)} <span className="text-sm font-bold text-slate-400">Ton</span>
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-600">
                 Eq x Llegar
               </p>
-              <p className="text-2xl font-black text-slate-800 tabular-nums">
-                {grandTotals.eqXLlegar} <span className="text-xs font-bold text-slate-400">EQ</span>
+              <p className="text-2xl sm:text-3xl font-black text-slate-800 tabular-nums">
+                {grandTotals.eqXLlegar} <span className="text-sm font-bold text-slate-400">EQ</span>
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-slate-600">
                 Cumplimiento
               </p>
-              <p className="text-2xl font-black text-[#461D77] tabular-nums">
-                {globalCompliancePct.toFixed(1)}<span className="text-xs font-bold text-slate-400">%</span>
+              <p className="text-2xl sm:text-3xl font-black text-[#461D77] tabular-nums">
+                {globalCompliancePct.toFixed(1)}<span className="text-sm font-bold text-slate-400">%</span>
               </p>
             </div>
           </div>
@@ -865,7 +865,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
 
         {/* Quick Undo Banner */}
         {!isCapturingPNG && undoSnapshot && (
-          <div className="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-4">
+          <div className="no-print bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-4">
             <span className="text-xs font-bold">{undoSnapshot.message}</span>
             <button
               type="button"
@@ -890,14 +890,14 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
             return (
               <section
                 key={section.id}
-                className="bg-white rounded-[1.75rem] border border-slate-200/80 shadow-sm overflow-hidden"
+                className="bg-white rounded-[1.75rem] border border-slate-200/80 shadow-sm overflow-hidden print:rounded-2xl print:shadow-none print:break-inside-avoid"
               >
                 {/* Section Header */}
-                <div className="bg-slate-50/90 border-b border-slate-200/80 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-slate-50/90 border-b border-slate-200/80 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:!flex print:!flex-row print:items-center">
                   <div className="flex items-center gap-3">
-                    <div className="w-2 h-6 rounded-full bg-[#461D77]" />
+                    <div className="w-2.5 h-7 rounded-full bg-[#461D77]" />
                     {isCapturingPNG ? (
-                      <span className="px-2 py-1 text-lg sm:text-xl font-black text-slate-800 uppercase tracking-tight">
+                      <span className="px-2 py-1 text-xl sm:text-2xl font-black text-slate-800 uppercase tracking-tight">
                         {section.name}
                       </span>
                     ) : (
@@ -906,16 +906,16 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                         value={section.name}
                         onChange={(e) => handleRenameSection(section.id, e.target.value)}
                         aria-label={`Nombre de sección ${section.name}`}
-                        className="bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-200 focus:border-[#461D77] rounded-lg px-2 py-1 text-lg sm:text-xl font-black text-slate-800 uppercase tracking-tight outline-none transition-colors w-48"
+                        className="bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-200 focus:border-[#461D77] rounded-lg px-2 py-1 text-xl sm:text-2xl font-black text-slate-800 uppercase tracking-tight outline-none transition-colors w-52 print:w-auto"
                       />
                     )}
-                    <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#461D77]/10 text-[#461D77] tabular-nums">
+                    <span className="text-xs sm:text-sm font-black uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#461D77]/10 text-[#461D77] tabular-nums">
                       {section.rows.length} {section.rows.length === 1 ? 'producto' : 'productos'} &bull; Avance {sectionPct.toFixed(1)}%
                     </span>
                   </div>
 
                   {!isCapturingPNG && (
-                    <div className="flex items-center gap-2">
+                    <div className="no-print flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleAddRow(section.id)}
@@ -940,32 +940,32 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                 </div>
 
                 {/* Responsive Interactive Table */}
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse min-w-[1080px]">
+                <div className="overflow-x-auto print:overflow-visible">
+                  <table className="w-full text-left border-collapse min-w-[1060px] print:min-w-0">
                     <thead>
-                      <tr className="bg-slate-100/80 border-b border-slate-200 text-xs font-black uppercase tracking-wider text-slate-600">
-                        <th className={`py-3.5 px-4 ${isCapturingPNG ? 'w-[21%]' : 'w-[16%]'}`}>Producto</th>
-                        <th className={`py-3.5 px-4 ${isCapturingPNG ? 'w-[20%]' : 'w-[16%]'}`}>Destino</th>
+                      <tr className="bg-slate-100/80 border-b border-slate-200 text-sm font-black uppercase tracking-wider text-slate-700">
+                        <th className={`py-4 px-4 ${isCapturingPNG ? 'w-[21%]' : 'w-[16%]'}`}>Producto</th>
+                        <th className={`py-4 px-4 ${isCapturingPNG ? 'w-[20%]' : 'w-[16%]'}`}>Destino</th>
                         {!isCapturingPNG && (
-                          <th className="py-3.5 px-2.5 text-center w-[9%]" title="Factor Ton/Eq usado para Tasa/Día y Por Despachar">
+                          <th className="py-4 px-2.5 text-center w-[9%]" title="Factor Ton/Eq usado para Tasa/Día y Por Despachar">
                             F. Tasa (T/Eq)
                           </th>
                         )}
-                        <th className="py-3.5 px-3 text-right w-[10%]">Tasa/Día</th>
-                        <th className="py-3.5 px-3 text-right w-[10%]">Eq. Prog.</th>
-                        <th className="py-3.5 px-3 text-right w-[10%]">Ton Real/Día</th>
-                        <th className="py-3.5 px-3 text-right w-[10%]">Eq. Real/Día</th>
-                        <th className="py-3.5 px-3 text-right w-[10%]">Por Despachar</th>
-                        <th className="py-3.5 px-3 text-right w-[9%]">Eq x Llegar</th>
+                        <th className="py-4 px-3 text-right w-[10%]">Tasa/Día</th>
+                        <th className="py-4 px-3 text-right w-[10%]">Eq. Prog.</th>
+                        <th className="py-4 px-3 text-right w-[10%]">Ton Real/Día</th>
+                        <th className="py-4 px-3 text-right w-[10%]">Eq. Real/Día</th>
+                        <th className="py-4 px-3 text-right w-[10%]">Por Despachar</th>
+                        <th className="py-4 px-3 text-right w-[9%]">Eq x Llegar</th>
                         {!isCapturingPNG && (
-                          <th className="py-3.5 px-3 text-center w-[52px]">Acción</th>
+                          <th className="py-4 px-3 text-center w-[52px] print:hidden">Acción</th>
                         )}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-[15px]">
+                    <tbody className="divide-y divide-slate-100 text-lg">
                       {section.rows.length === 0 ? (
                         <tr>
-                          <td colSpan={isCapturingPNG ? 8 : 10} className="py-8 text-center text-slate-400 font-medium text-sm">
+                          <td colSpan={isCapturingPNG ? 8 : 10} className="py-8 text-center text-slate-400 font-medium text-base">
                             No hay filas en esta sección. Haz clic en <strong>+ Agregar fila</strong> para añadir un producto.
                           </td>
                         </tr>
@@ -980,9 +980,9 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                               className="hover:bg-[#FAF8F5] transition-colors group"
                             >
                               {/* Producto */}
-                              <td className="py-2.5 px-3">
+                              <td className="py-3 px-3">
                                 {isCapturingPNG ? (
-                                  <span className="block px-2.5 py-1.5 text-[15px] font-extrabold text-slate-800 uppercase">
+                                  <span className="block px-2.5 py-1.5 text-lg font-black text-slate-800 uppercase">
                                     {row.producto}
                                   </span>
                                 ) : (
@@ -992,15 +992,15 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                                     onChange={(e) =>
                                       handleUpdateRow(section.id, row.id, 'producto', e.target.value)
                                     }
-                                    className="w-full bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-200 focus:border-[#461D77] rounded-lg px-2.5 py-1.5 text-[15px] font-extrabold text-slate-800 uppercase outline-none transition-colors"
+                                    className="w-full bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-200 focus:border-[#461D77] rounded-lg px-2.5 py-1.5 text-lg font-black text-slate-800 uppercase outline-none transition-colors"
                                   />
                                 )}
                               </td>
 
                               {/* Destino */}
-                              <td className="py-2.5 px-3">
+                              <td className="py-3 px-3">
                                 {isCapturingPNG ? (
-                                  <span className="block px-2.5 py-1.5 text-[15px] font-semibold text-slate-700">
+                                  <span className="block px-2.5 py-1.5 text-lg font-bold text-slate-700">
                                     {row.destino}
                                   </span>
                                 ) : (
@@ -1010,14 +1010,14 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                                     onChange={(e) =>
                                       handleUpdateRow(section.id, row.id, 'destino', e.target.value)
                                     }
-                                    className="w-full bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-200 focus:border-[#461D77] rounded-lg px-2.5 py-1.5 text-[15px] font-semibold text-slate-700 outline-none transition-colors"
+                                    className="w-full bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-200 focus:border-[#461D77] rounded-lg px-2.5 py-1.5 text-lg font-bold text-slate-700 outline-none transition-colors"
                                   />
                                 )}
                               </td>
 
                               {/* Factor Tasa */}
                               {!isCapturingPNG && (
-                                <td className="py-2.5 px-2">
+                                <td className="py-3 px-2">
                                   <input
                                     type="number"
                                     step="0.1"
@@ -1026,20 +1026,20 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                                     onChange={(e) =>
                                       handleUpdateRow(section.id, row.id, 'factorTasa', e.target.value)
                                     }
-                                    className="w-full text-center bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/80 focus:border-[#461D77] rounded-lg px-1.5 py-1.5 text-sm font-bold text-slate-700 tabular-nums outline-none transition-colors"
+                                    className="w-full text-center bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/80 focus:border-[#461D77] rounded-lg px-1.5 py-1.5 text-base font-bold text-slate-700 tabular-nums outline-none transition-colors"
                                   />
                                 </td>
                               )}
 
                               {/* Tasa/Día (Calculated) */}
-                              <td className="py-3 px-3 text-right text-base font-extrabold text-slate-800 tabular-nums">
+                              <td className="py-3.5 px-3 text-right text-xl font-black text-slate-800 tabular-nums whitespace-nowrap">
                                 {formatNumberWithDecimals(m.tasaDia, 0)}
                               </td>
 
                               {/* Eq. Programados (Editable) */}
-                              <td className="py-2.5 px-2">
+                              <td className="py-3 px-2">
                                 {isCapturingPNG ? (
-                                  <span className="block text-right px-2.5 py-1.5 text-base font-black text-[#461D77] tabular-nums">
+                                  <span className="block text-right px-2.5 py-1.5 text-xl font-black text-[#461D77] tabular-nums whitespace-nowrap">
                                     {row.eqProg}
                                   </span>
                                 ) : (
@@ -1051,20 +1051,20 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                                     onChange={(e) =>
                                       handleUpdateRow(section.id, row.id, 'eqProg', e.target.value)
                                     }
-                                    className="w-full text-right bg-purple-50/60 hover:bg-white focus:bg-white border border-[#461D77]/20 focus:border-[#461D77] rounded-lg px-2.5 py-1.5 text-base font-black text-[#461D77] tabular-nums outline-none transition-colors"
+                                    className="w-full text-right bg-purple-50/60 hover:bg-white focus:bg-white border border-[#461D77]/20 focus:border-[#461D77] rounded-lg px-2.5 py-1.5 text-xl font-black text-[#461D77] tabular-nums outline-none transition-colors"
                                   />
                                 )}
                               </td>
 
                               {/* Ton Real/Día (Calculated) */}
-                              <td className="py-3 px-3 text-right text-base font-extrabold text-emerald-700 tabular-nums">
+                              <td className="py-3.5 px-3 text-right text-xl font-black text-emerald-700 tabular-nums whitespace-nowrap">
                                 {formatNumberWithDecimals(m.tonRealDia, 0)}
                               </td>
 
                               {/* Eq. Real/Día (Editable) */}
-                              <td className="py-2.5 px-2">
+                              <td className="py-3 px-2">
                                 {isCapturingPNG ? (
-                                  <span className="block text-right px-2.5 py-1.5 text-base font-black text-emerald-700 tabular-nums">
+                                  <span className="block text-right px-2.5 py-1.5 text-xl font-black text-emerald-700 tabular-nums whitespace-nowrap">
                                     {row.eqReal}
                                   </span>
                                 ) : (
@@ -1076,20 +1076,20 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                                     onChange={(e) =>
                                       handleUpdateRow(section.id, row.id, 'eqReal', e.target.value)
                                     }
-                                    className="w-full text-right bg-emerald-50/60 hover:bg-white focus:bg-white border border-emerald-500/25 focus:border-emerald-600 rounded-lg px-2.5 py-1.5 text-base font-black text-emerald-700 tabular-nums outline-none transition-colors"
+                                    className="w-full text-right bg-emerald-50/60 hover:bg-white focus:bg-white border border-emerald-500/25 focus:border-emerald-600 rounded-lg px-2.5 py-1.5 text-xl font-black text-emerald-700 tabular-nums outline-none transition-colors"
                                   />
                                 )}
                               </td>
 
                               {/* Por Despachar (Calculated) */}
-                              <td className="py-3 px-3 text-right text-base font-extrabold text-amber-700 tabular-nums">
+                              <td className="py-3.5 px-3 text-right text-xl font-black text-amber-700 tabular-nums whitespace-nowrap">
                                 {formatNumberWithDecimals(m.porDespachar, 0)}
                               </td>
 
                               {/* Eq x Llegar (Calculated) */}
-                              <td className="py-3 px-3 text-right tabular-nums">
+                              <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                                 <span
-                                  className={`inline-block min-w-[2.75rem] text-center px-2.5 py-0.5 rounded-md text-base font-black ${
+                                  className={`inline-block min-w-[3rem] text-center px-2.5 py-1 rounded-md text-xl font-black ${
                                     isCompleted
                                       ? 'bg-emerald-50 text-emerald-700'
                                       : m.eqXLlegar < 0
@@ -1103,7 +1103,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
 
                               {/* Delete Row */}
                               {!isCapturingPNG && (
-                                <td className="py-2.5 px-3 text-center">
+                                <td className="py-3 px-3 text-center print:hidden">
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteRow(section.id, row.id, row.producto)}
@@ -1120,29 +1120,29 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
                       )}
                     </tbody>
                     <tfoot>
-                      <tr className="bg-slate-100/90 border-t-2 border-slate-200 text-base font-black text-slate-800">
-                        <td colSpan={isCapturingPNG ? 2 : 3} className="py-3.5 px-4 uppercase tracking-wider text-sm text-[#461D77]">
+                      <tr className="bg-slate-100/90 border-t-2 border-slate-200 text-xl font-black text-slate-800">
+                        <td colSpan={isCapturingPNG ? 2 : 3} className="py-4 px-4 uppercase tracking-wider text-base sm:text-lg text-[#461D77]">
                           Total {section.name}
                         </td>
-                        <td className="py-3.5 px-3 text-right tabular-nums">
+                        <td className="py-4 px-3 text-right tabular-nums whitespace-nowrap">
                           {formatNumberWithDecimals(sectionTotals.tasaDia, 0)}
                         </td>
-                        <td className="py-3.5 px-3 text-right tabular-nums text-[#461D77]">
+                        <td className="py-4 px-3 text-right tabular-nums text-[#461D77] whitespace-nowrap">
                           {sectionTotals.eqProg}
                         </td>
-                        <td className="py-3.5 px-3 text-right tabular-nums text-emerald-700">
+                        <td className="py-4 px-3 text-right tabular-nums text-emerald-700 whitespace-nowrap">
                           {formatNumberWithDecimals(sectionTotals.tonRealDia, 0)}
                         </td>
-                        <td className="py-3.5 px-3 text-right tabular-nums text-emerald-700">
+                        <td className="py-4 px-3 text-right tabular-nums text-emerald-700 whitespace-nowrap">
                           {sectionTotals.eqReal}
                         </td>
-                        <td className="py-3.5 px-3 text-right tabular-nums text-amber-700">
+                        <td className="py-4 px-3 text-right tabular-nums text-amber-700 whitespace-nowrap">
                           {formatNumberWithDecimals(sectionTotals.porDespachar, 0)}
                         </td>
-                        <td className="py-3.5 px-3 text-right tabular-nums">
+                        <td className="py-4 px-3 text-right tabular-nums whitespace-nowrap">
                           {sectionTotals.eqXLlegar}
                         </td>
-                        {!isCapturingPNG && <td />}
+                        {!isCapturingPNG && <td className="print:hidden" />}
                       </tr>
                     </tfoot>
                   </table>
@@ -1153,38 +1153,38 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
         </div>
 
         {/* Grand Total Table Summary */}
-          <div className="bg-gradient-to-r from-[#1e1b4b] via-[#311042] to-[#461D77] rounded-[1.75rem] shadow-lg border border-white/10 overflow-x-auto text-white">
-            <table className="w-full text-left border-collapse min-w-[1080px]">
+          <div className="bg-gradient-to-r from-[#1e1b4b] via-[#311042] to-[#461D77] rounded-[1.75rem] shadow-lg border border-white/10 overflow-x-auto text-white print:overflow-visible print:rounded-2xl print:shadow-none print:break-inside-avoid">
+            <table className="w-full text-left border-collapse min-w-[1060px] print:min-w-0">
               <tbody>
-                <tr className="text-lg font-black">
-                  <td className="py-4 px-5 w-[41%] uppercase tracking-widest text-base sm:text-lg">
+                <tr className="text-2xl font-black">
+                  <td className="py-5 px-5 w-[41%] uppercase tracking-widest text-lg sm:text-xl">
                     TOTAL GENERAL PROYECCIÓN
                   </td>
-                  <td className="py-4 px-3 text-right w-[10%] tabular-nums">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Tasa/Día</span>
+                  <td className="py-5 px-3 text-right w-[10%] tabular-nums whitespace-nowrap">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-purple-200">Tasa/Día</span>
                     {formatNumberWithDecimals(grandTotals.tasaDia, 0)}
                   </td>
-                  <td className="py-4 px-3 text-right w-[10%] tabular-nums text-[#4FD1C5]">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Eq. Prog.</span>
+                  <td className="py-5 px-3 text-right w-[10%] tabular-nums text-[#4FD1C5] whitespace-nowrap">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-purple-200">Eq. Prog.</span>
                     {grandTotals.eqProg}
                   </td>
-                  <td className="py-4 px-3 text-right w-[10%] tabular-nums text-emerald-300">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Ton Real</span>
+                  <td className="py-5 px-3 text-right w-[10%] tabular-nums text-emerald-300 whitespace-nowrap">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-purple-200">Ton Real</span>
                     {formatNumberWithDecimals(grandTotals.tonRealDia, 0)}
                   </td>
-                  <td className="py-4 px-3 text-right w-[10%] tabular-nums text-emerald-300">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Eq. Real</span>
+                  <td className="py-5 px-3 text-right w-[10%] tabular-nums text-emerald-300 whitespace-nowrap">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-purple-200">Eq. Real</span>
                     {grandTotals.eqReal}
                   </td>
-                  <td className="py-4 px-3 text-right w-[10%] tabular-nums text-amber-300">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Por Despachar</span>
+                  <td className="py-5 px-3 text-right w-[10%] tabular-nums text-amber-300 whitespace-nowrap">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-purple-200">Por Despachar</span>
                     {formatNumberWithDecimals(grandTotals.porDespachar, 0)}
                   </td>
-                  <td className="py-4 px-3 text-right w-[9%] tabular-nums">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-purple-200">Eq x Llegar</span>
+                  <td className="py-5 px-3 text-right w-[9%] tabular-nums whitespace-nowrap">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-purple-200">Eq x Llegar</span>
                     {grandTotals.eqXLlegar}
                   </td>
-                  {!isCapturingPNG && <td className="w-[52px]" />}
+                  {!isCapturingPNG && <td className="w-[52px] print:hidden" />}
                 </tr>
               </tbody>
             </table>
@@ -1194,7 +1194,7 @@ export const ProyeccionModule: React.FC<ProyeccionModuleProps> = ({ onBack }) =>
 
         {/* Add Section Controls */}
         {!isCapturingPNG && (
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="no-print flex flex-wrap items-center justify-between gap-3">
             {isAddingSection ? (
               <form onSubmit={handleAddSection} className="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
                 <input
