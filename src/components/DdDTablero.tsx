@@ -282,7 +282,7 @@ export const DdDTablero: React.FC<DdDTableroProps> = React.memo(({ data, selecte
         const formattedDate = formatDateToCL(selectedDate);
         const subject = `TABLERO DdD - DIÁLOGO DE DESEMPEÑO LITIO - JORNADA ${formattedDate}`;
         const to = 'tomislav.cvitanic@novandino.com, raul.barraza.escobar@novandino.com, mauricio.toledo@novandino.com';
-        const cc = 'diego.carvajal.garcia@novandino.com, catalina.parra@novandino.com, marcelo.arevalo@novandino.com, cristian.anton@novandino.com';
+        const cc = 'diego.carvajal.garcia@novandino.com, catalina.parra@novandino.com, marcelo.arevalo@novandino.com, cristian.antonio.tapia@novandino.com';
 
         const body =
             `Estimados, buen día.\n\n` +
